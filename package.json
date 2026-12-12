@@ -1,0 +1,46 @@
+{
+  "name": "verified-ui",
+  "version": "1.1.0",
+  "description": "46 UI skills for coding agents that check their own work: 17 measured checks plus a visual judge.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "verified-ui": "bin/verified-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dragoon0x/verified-ui.git"
+  },
+  "homepage": "https://github.com/Dragoon0x/verified-ui#readme",
+  "bugs": "https://github.com/Dragoon0x/verified-ui/issues",
+  "keywords": [
+    "ui",
+    "skills",
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "codex",
+    "accessibility",
+    "design-system",
+    "playwright"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "test:quick": "node tests/run.mjs --quick",
+    "lint:skills": "node tests/lint-skills.mjs",
+    "site:build": "node site/build.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "precise-saas": {
+    "description": "B2B SaaS, admin tools, productivity apps. Calm, exact, information first.",
+    "fonts": { "sans": "Geist", "display": "Geist", "mono": "Geist Mono" },
+    "typeScale": [12, 14, 16, 20, 28, 40],
+    "lineHeight": { "body": 1.5, "heading": 1.2 },
+    "tracking": { "display": "-0.02em", "body": "0" },
+    "spacing": [2, 4, 8, 12, 16, 24, 32, 48, 64, 96],
+    "radius": { "sm": 6, "md": 8, "lg": 12, "full": 9999 },
+    "colors": { "bg": "#ffffff", "surface": "#f7f7f8", "border": "#e4e4e7", "text": "#18181b", "textMuted": "#5f5f68", "accent": "#2547d0", "onAccent": "#ffffff", "danger": "#c42b1c", "success": "#1a7f45", "warning": "#9a5b00" },
+    "motion": { "durations": { "fast": 120, "base": 180, "slow": 260 }, "easing": { "out": "cubic-bezier(0.22, 1, 0.36, 1)", "inOut": "cubic-bezier(0.65, 0, 0.35, 1)" } },
+    "density": "comfortable-compact",
+    "containerMax": 1200
+  },
+  "editorial": {
+    "description": "Content sites, blogs, portfolios, brand and studio sites. Type does the heavy lifting.",
+    "fonts": { "sans": "Geist", "display": "Newsreader", "mono": "Geist Mono" },
+    "typeScale": [14, 17, 20, 28, 40, 64],
+    "lineHeight": { "body": 1.6, "heading": 1.1 },
+    "tracking": { "display": "-0.025em", "body": "0" },
+    "spacing": [2, 4, 8, 12, 16, 24, 32, 48, 72, 112],
+    "radius": { "sm": 2, "md": 4, "lg": 6, "full": 9999 },
+    "colors": { "bg": "#fbfaf7", "surface": "#f3f1ec", "border": "#e2ded5", "text": "#1c1a17", "textMuted": "#5c574e", "accent": "#a3341f", "onAccent": "#ffffff", "danger": "#b42318", "success": "#2f6f3e", "warning": "#8a5a00" },
+    "motion": { "durations": { "fast": 140, "base": 220, "slow": 360 }, "easing": { "out": "cubic-bezier(0.16, 1, 0.3, 1)", "inOut": "cubic-bezier(0.65, 0, 0.35, 1)" } },
+    "density": "spacious",
+    "containerMax": 1120
+  },
+  "consumer-warm": {
+    "description": "Consumer apps, marketplaces, health, food, lifestyle. Friendly, soft, tactile.",
+    "fonts": { "sans": "Figtree", "display": "Bricolage Grotesque", "mono": "JetBrains Mono" },
+    "typeScale": [13, 15, 17, 22, 30, 44],
+    "lineHeight": { "body": 1.55, "heading": 1.15 },
+    "tracking": { "display": "-0.02em", "body": "0" },
+    "spacing": [2, 4, 8, 12, 16, 20, 24, 32, 48, 72],
+    "radius": { "sm": 10, "md": 14, "lg": 20, "full": 9999 },
+    "colors": { "bg": "#fffaf5", "surface": "#fff1e6", "border": "#f0dccb", "text": "#2b1d14", "textMuted": "#6b5546", "accent": "#b8400b", "onAccent": "#ffffff", "danger": "#c2255c", "success": "#21733a", "warning": "#8f5200" },
+    "motion": { "durations": { "fast": 140, "base": 220, "slow": 320 }, "easing": { "out": "cubic-bezier(0.34, 1.3, 0.64, 1)", "inOut": "cubic-bezier(0.65, 0, 0.35, 1)" } },
+    "density": "comfortable",
+    "containerMax": 1160
+  },
+  "devtool-dark": {
+    "description": "Developer tools, infra, AI products, terminals. Dark, sharp, keyboard first.",
+    "fonts": { "sans": "IBM Plex Sans", "display": "IBM Plex Sans", "mono": "JetBrains Mono" },
+    "typeScale": [12, 13, 15, 18, 24, 36],
+    "lineHeight": { "body": 1.5, "heading": 1.2 },
+    "tracking": { "display": "-0.015em", "body": "0" },
+    "spacing": [2, 4, 8, 12, 16, 24, 32, 48, 64],
+    "radius": { "sm": 4, "md": 6, "lg": 8, "full": 9999 },
+    "colors": { "bg": "#0b0d10", "surface": "#14171c", "border": "#262b33", "text": "#e8eaed", "textMuted": "#9aa3ae", "accent": "#4cc38a", "onAccent": "#06140d", "danger": "#ff6b6b", "success": "#4cc38a", "warning": "#f5b748" },
+    "motion": { "durations": { "fast": 100, "base": 160, "slow": 240 }, "easing": { "out": "cubic-bezier(0.22, 1, 0.36, 1)", "inOut": "cubic-bezier(0.65, 0, 0.35, 1)" } },
+    "density": "compact",
+    "containerMax": 1240
+  },
+  "dense-data": {
+    "description": "Finance, analytics, ops, CRMs. Many numbers on screen, tabular figures, tight rows.",
+    "fonts": { "sans": "IBM Plex Sans", "display": "IBM Plex Sans", "mono": "IBM Plex Mono" },
+    "typeScale": [11, 12, 13, 15, 18, 24],
+    "lineHeight": { "body": 1.45, "heading": 1.25 },
+    "tracking": { "display": "-0.01em", "body": "0" },
+    "spacing": [2, 4, 8, 12, 16, 20, 24, 32, 48],
+    "radius": { "sm": 4, "md": 6, "lg": 8, "full": 9999 },
+    "colors": { "bg": "#ffffff", "surface": "#f5f7fa", "border": "#dde3ea", "text": "#0f1720", "textMuted": "#526070", "accent": "#0b63c5", "onAccent": "#ffffff", "danger": "#c0262d", "success": "#16794a", "warning": "#8a5300" },
+    "motion": { "durations": { "fast": 100, "base": 150, "slow": 220 }, "easing": { "out": "cubic-bezier(0.22, 1, 0.36, 1)", "inOut": "cubic-bezier(0.65, 0, 0.35, 1)" } },
+    "density": "compact",
+    "containerMax": 1440,
+    "numbers": "font-variant-numeric: tabular-nums"
+  },
+  "mobile-app": {
+    "description": "Mobile web apps and Expo apps that should feel native. Large targets, sheets, system type.",
+    "fonts": { "sans": "system-ui", "display": "system-ui", "mono": "ui-monospace" },
+    "typeScale": [13, 15, 17, 20, 28, 34],
+    "lineHeight": { "body": 1.4, "heading": 1.2 },
+    "tracking": { "display": "-0.01em", "body": "0" },
+    "spacing": [2, 4, 8, 12, 16, 20, 24, 32, 44],
+    "radius": { "sm": 10, "md": 14, "lg": 22, "full": 9999 },
+    "colors": { "bg": "#ffffff", "surface": "#f2f2f7", "border": "#d8d8de", "text": "#111113", "textMuted": "#5e5e66", "accent": "#0a66d8", "onAccent": "#ffffff", "danger": "#d4291f", "success": "#1f7a3a", "warning": "#935a00" },
+    "motion": { "durations": { "fast": 120, "base": 240, "slow": 360 }, "easing": { "out": "cubic-bezier(0.32, 0.72, 0, 1)", "inOut": "cubic-bezier(0.65, 0, 0.35, 1)" }, "spring": { "stiffness": 400, "damping": 36, "mass": 1 } },
+    "density": "comfortable",
+    "containerMax": 640
+  }
+}
