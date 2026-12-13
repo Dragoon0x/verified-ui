@@ -73,6 +73,8 @@
   }
   const wfRow = (w, hl) => `<div class="wf-row"><h3>${esc(w.t)}</h3><div class="muted" style="font-size:var(--fs-m)">${esc(w.line)}</div><div class="wf-steps">${w.steps.map((s, i) => `${i ? '<span class="sep" aria-hidden="true">→</span>' : ''}<a href="#${s}"${s === hl ? ' aria-current="step" style="background:var(--surface)"' : ''}><span class="i">${i + 1}</span>/${s}</a>`).join('')}</div></div>`;
   const sc = M.scorecards || {};
+  const MAKER_X = 'https://x.com/0xDragoonLab';
+  const maker = () => `<footer class="maker" aria-label="Maker"><div class="maker-who"><span class="label">Made by</span><p class="maker-name">Deep | Dragoon</p><p class="maker-role">Maker, builder and founder of Verified UI.</p></div><div class="maker-links"><a class="btn sm" href="${MAKER_X}" rel="me"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.4 8.5L23.3 22h-6.8l-5.3-6.9L5 22H1.9l7.9-9.1L1.5 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20z"/></svg>Follow @0xDragoonLab</a><a class="btn sm" href="${GH}">GitHub</a></div></footer>`;
 
   // ---------- overview ----------
   function overview() {
@@ -89,6 +91,7 @@
           ${t ? `<a href="#proof"><b>${t.pass}/${t.total}</b> engine tests passing</a>` : ''}
           <span><b>MIT</b> free, no tiers</span>
         </div>
+        <p class="byline">Built by <a href="${MAKER_X}" rel="me">Deep | Dragoon</a>, maker and founder. Follow <a href="${MAKER_X}" rel="me">@0xDragoonLab</a> for updates.</p>
       </section>
 
       <section class="sec" aria-labelledby="h-router">
@@ -371,7 +374,7 @@
     const s = byId[id]; const cur = s || D.pages.some(p => p.id === id) ? id : 'overview';
     cleanups.forEach(f => { try { f(); } catch {} }); cleanups = [];
     const st = $('#stage'); if (st && st.__cleanup) { try { st.__cleanup(); } catch {} }
-    page.innerHTML = s ? skillPage(s) : ({ install: installPage, workflows: workflowsPage, standard: standardPage, problems: problemsPage, proof: proofPage, stories: storiesPage }[cur] || overview)();
+    page.innerHTML = (s ? skillPage(s) : ({ install: installPage, workflows: workflowsPage, standard: standardPage, problems: problemsPage, proof: proofPage, stories: storiesPage }[cur] || overview)()) + maker();
     main.classList.toggle('has-toc', !!s); toc.innerHTML = '';
     document.title = cur === 'overview' ? 'Verified UI · UI skills that check their own work' : `${titleOf(cur)} · Verified UI`;
     $$('.nav-link', nav).forEach(a => a.removeAttribute('aria-current'));

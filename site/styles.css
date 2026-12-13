@@ -408,3 +408,13 @@ tr:last-child td { border-bottom: 0; }
   .stories-table .st-req { display: block; margin-top: -8px; font-size: var(--fs-m); }
   .stories-table table { min-width: 0; }
 }
+
+/* maker credit */
+.byline { font-size: var(--fs-m); color: var(--muted); }
+.byline a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; }
+.maker { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); }
+.maker-who { display: grid; gap: 4px; }
+.maker-name { font-size: var(--fs-l); font-weight: 600; color: var(--heading); }
+.maker-role { font-size: var(--fs-m); color: var(--muted); }
+.maker-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.maker-links .btn { gap: 8px; min-height: 44px; }

@@ -6,6 +6,8 @@ Most UI skills tell the agent how to design. Verified UI makes the agent render 
 
 **Site:** [verified-ui.vercel.app](https://verified-ui.vercel.app/) · every skill with a live example and a measured before and after.
 
+**Built by Deep | Dragoon**, maker, builder and founder of Verified UI · follow [@0xDragoonLab](https://x.com/0xDragoonLab) on X for updates.
+
 ```bash
 npx skills add Dragoon0x/verified-ui
 ```
@@ -238,6 +240,10 @@ node site/build.mjs
 ## Bench
 
 `bench/` holds 12 fixed prompts, the protocol and a leaderboard script, so anyone can compare UI skill packs on identical prompts with identical scoring. Results are published in full, losses included.
+
+## Maker
+
+Verified UI is made by **Deep | Dragoon**, its maker, builder and founder. Follow [@0xDragoonLab](https://x.com/0xDragoonLab) on X for releases and what's next.
 
 ## License
 
