@@ -1,0 +1,10 @@
+{
+  "request": "build the landing page for our invoicing app",
+  "changes": [
+    ["Hero", "Violet gradient band with gradient headline text", "Plain background; the headline states the outcome: paid two days after you invoice"],
+    ["Proof", "None", "A real slice of the product: the invoice list with amounts and status"],
+    ["Features", "Lightning Fast, Secure, Scalable with ⚡ 🔒 🚀", "Three specific capabilities with the numbers that matter: 1, 7 and 14 day reminders, two-day payouts"],
+    ["Calls to action", "One pill, \"Get Started Free →\"", "Primary \"Send your first invoice\" and secondary \"See a sample invoice\""],
+    ["Columns", "repeat(3, 1fr) at every width", "Fluid grid: three across, one per row on phones"]
+  ]
+}

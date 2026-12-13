@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .l { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .live { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.6); opacity: 0.4; } }
+  .item { display: flex; justify-content: space-between; padding: 12px; margin: 8px 0; border: 1px solid #eeeeee; border-radius: 8px; list-style: none; transition: all 600ms ease-in-out; }
+  .item:hover { margin-left: 12px; padding: 16px 12px; background: #f5f3ff; }
+  ul { padding: 0; }
+</style>
+</head>
+<body>
+  <div class="l"><h1>Invoices <span class="live"></span></h1><ul><li class="item"><span>INV-1042 · Acme Studio</span><span class="num">$1,240.00</span></li><li class="item"><span>INV-1041 · Field &amp; Co</span><span class="num">$860.50</span></li><li class="item"><span>INV-1040 · Oak Dental</span><span class="num">$12,500.00</span></li></ul></div>
+</body>
+</html>

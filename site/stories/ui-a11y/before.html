@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  *:focus { outline: none; }
+  .c { max-width: 440px; margin: 0 auto; padding: 24px 16px; }
+  .c input { width: 100%; padding: 12px; margin-top: 10px; border: 1px solid #dddddd; border-radius: 6px; }
+  .c .err { border-color: #ef4444; }
+  .pay { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; }
+  .x { float: right; border: 0; background: none; }
+</style>
+</head>
+<body>
+  <div class="c">
+    <button class="x" type="button"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#111111" stroke-width="2"/></svg></button>
+    <h1>Pay INV-1042</h1>
+    <input placeholder="Card number" class="err" value="4242 4242 4242">
+    <input placeholder="MM / YY">
+    <input placeholder="CVC">
+    <button class="pay" type="button">Pay $1,240.00</button>
+  </div>
+</body>
+</html>

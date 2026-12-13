@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue by month</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .chart { width: 100%; height: auto; }
+  .chart .bar { fill: var(--surface-2); }
+  .chart .bar.now { fill: var(--accent); }
+  .chart .val { font-size: 12px; fill: var(--text); font-variant-numeric: tabular-nums; }
+  .chart .axis { font-size: 12px; fill: var(--muted); }
+  .chart .base { stroke: var(--border-strong); }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <div class="stack-s"><h1>Revenue by month</h1><p class="lede">March is up 18% on February and the highest month so far.</p></div>
+    <figure class="card-s">
+      <svg class="chart" viewBox="0 0 280 190" role="img" aria-labelledby="ct cd">
+        <title id="ct">Revenue, December to March</title>
+        <desc id="cd">December $32,000, January $40,000, February $44,000, March $52,000.</desc>
+        <rect class="bar" x="20" y="90" width="44" height="64"/><rect class="bar" x="84" y="74" width="44" height="80"/><rect class="bar" x="148" y="66" width="44" height="88"/><rect class="bar now" x="212" y="50" width="44" height="104"/>
+        <text class="val" x="42" y="82" text-anchor="middle">$32k</text><text class="val" x="106" y="66" text-anchor="middle">$40k</text><text class="val" x="170" y="58" text-anchor="middle">$44k</text><text class="val" x="234" y="42" text-anchor="middle">$52k</text>
+        <line class="base" x1="12" y1="154" x2="268" y2="154"/>
+        <text class="axis" x="42" y="174" text-anchor="middle">Dec</text><text class="axis" x="106" y="174" text-anchor="middle">Jan</text><text class="axis" x="170" y="174" text-anchor="middle">Feb</text><text class="axis" x="234" y="174" text-anchor="middle">Mar</text>
+      </svg>
+    </figure>
+  </main>
+</body>
+</html>

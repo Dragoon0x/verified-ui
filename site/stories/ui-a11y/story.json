@@ -1,0 +1,9 @@
+{
+  "request": "make the checkout accessible",
+  "changes": [
+    ["Focus", "*:focus { outline: none }: keyboard users cannot see where they are", "2 px --focus outline with 2 px offset on every control"],
+    ["Fields", "Placeholders only", "Labels, numeric keyboards and cc-number, cc-exp, cc-csc autofill"],
+    ["Error", "A red border, nothing else", "aria-invalid plus \"Card number is 16 digits. You entered 12.\" linked to the field"],
+    ["Close", "An unnamed SVG button", "\"Back to the invoice\" link, 44 × 44 px"]
+  ]
+}

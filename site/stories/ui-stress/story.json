@@ -1,0 +1,9 @@
+{
+  "request": "stress test the member list",
+  "changes": [
+    ["Long name and email", "white-space: nowrap with no min-width: the row is wider than the phone", "min-width: 0 on the text column, ellipsis, the full value in title"],
+    ["Huge amount", "$1,234,567,890.12 pushes everything else off screen", "$1.23B, exact value in title, flex: none so it never shrinks"],
+    ["Short values", "Ana and a@b.co: fine", "Still fine: the same row works at both extremes"],
+    ["Proof", "Looked right with demo data", "Checked at 320 px with the stress values, kept as a fixture"]
+  ]
+}

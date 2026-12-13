@@ -1,0 +1,9 @@
+{
+  "request": "add swipe to archive on payment rows",
+  "changes": [
+    ["Movement", "transition: left 400ms: layout runs on every frame of the drag", "transform: translateX over 200 ms, the drag stays on the compositor"],
+    ["Other ways in", "Swipe only: no way to archive with a mouse, keyboard or switch", "An Archive button on every row"],
+    ["Scroll conflict", "None handled", "touch-action: pan-y so vertical scrolling still works"],
+    ["What is under the row", "A red slab with no label", "The word Archive in the fail color on its tint"]
+  ]
+}

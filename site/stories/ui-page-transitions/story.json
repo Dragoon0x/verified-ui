@@ -1,0 +1,9 @@
+{
+  "request": "animate moving between invoice pages",
+  "changes": [
+    ["Transition", "1000 ms, sliding margin-left from 200 px", "200 ms fade with a 4 px rise, transform and opacity only"],
+    ["Where you are", "Two loose links", "A breadcrumb with aria-current=\"page\""],
+    ["Focus", "Left on the old link", "The new page heading takes focus (tabindex=\"-1\")"],
+    ["Reduced motion", "Same swoop", "Durations drop to 1 ms"]
+  ]
+}

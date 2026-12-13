@@ -1,0 +1,10 @@
+{
+  "request": "build the overview dashboard",
+  "changes": [
+    ["Numbers", "$48210.5, 1118 and 11.333: no separators, mixed precision", "$48,210, 1,118 and 11.3 in tabular figures"],
+    ["Labels", "11 px uppercase #999999 (2.8:1 on white)", "14 px sentence case in --muted"],
+    ["Trend color", "Green for every rise, including slower payment", "Green means good: fewer overdue is green, slower payment is red"],
+    ["Trend text", "▲ 12%", "An icon plus the comparison: 12% vs February"],
+    ["Freshness", "Data updated just now", "March so far · updated 09:41"]
+  ]
+}

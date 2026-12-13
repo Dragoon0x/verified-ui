@@ -5,47 +5,113 @@ description: Build or fix account, workspace, team, notification and billing set
 
 # ui-settings
 
-Settings are scanned, not read. Users arrive looking for one control. Make every control findable and every change safe.
+Settings are scanned, not read. People arrive looking for one control, change it, and leave. Make every control findable by its name, every change safe and visibly saved, and every destructive action impossible to trigger by accident.
 
 ## Gather first
 
 1. Read `design.md`. Missing → run /ui-profile.
-2. List every setting from the data model or API. For each: label, type (toggle, select, text, list), default, who can change it, whether it is destructive.
+2. **List every setting** from the data model or API. For each one:
 
-## Structure
+| Field | Example |
+|---|---|
+| Label and what it does | "Invoice overdue: the day after the due date, once per invoice" |
+| Control type | Switch, select, text, radio group, list |
+| Default | On |
+| Who can change it | Owner and admins |
+| Save model | Instant or explicit |
+| Destructive? | No |
+
+3. The sections that already exist and their URLs. Settings URLs get bookmarked and linked from emails; keep them stable.
+
+## 1. Structure
 
 | Area | Rules |
 |---|---|
-| Navigation | Left nav at ≥ 1024 px with sections (Account, Workspace, Members, Notifications, Billing, Security, Advanced). At < 1024 px: a list of sections that opens each as its own page. Deep-linkable URLs per section. |
-| Section page | Title, one-line description, then groups of related settings. |
-| Group | Group title, then rows. 3 to 7 rows per group. |
-| Row | Label and helper text on the left, control on the right at ≥ 768 px. Stacked at < 768 px. |
-| Danger zone | Last group on the page, `danger` colored border or label, each action described in plain words. |
+| Navigation | Left nav from 1024 px with sections (Account, Workspace, Members, Notifications, Billing, Security, Advanced). Below 1024 px: a list of sections, each opening as its own page. Every section deep-linkable |
+| Section page | Title, one-line description of what is here, then groups |
+| Group | A heading, then 3 to 7 rows. More rows → split the group |
+| Row | Label and helper on the left, control on the right from 768 px; stacked below. The whole row is the click target for switches |
+| Danger zone | The last group on the page, set apart with the danger color on its heading or border; each action described in plain words |
 
-## Save model (pick one per section, never mix)
+```html
+<div class="setting">
+  <label for="overdue">
+    <span>Invoice overdue</span>
+    <span class="hint">The day after the due date, once per invoice.</span>
+  </label>
+  <input id="overdue" type="checkbox" role="switch" checked>
+</div>
+```
 
-- **Instant:** toggles and selects apply on change, confirm with a toast that offers Undo for 5 seconds.
-- **Explicit:** text fields and multi-field forms use a Save button that is disabled until something changes, and a sticky bar "You have unsaved changes · Discard · Save" when the user scrolls away. Warn before leaving with unsaved changes.
+Switches: a native checkbox with `role="switch"`, 44 × 28 px or larger, labelled by its row. Never a div with a click handler.
 
-## Destructive actions
+## 2. Save model
 
-- Describe the consequence: "Delete workspace and all 14 projects. This cannot be undone."
-- Confirm in a dialog. For irreversible deletes, type the name to confirm.
-- The confirm button uses the `danger` token and names the action: "Delete workspace".
+Pick one per section and never mix them inside a section.
 
-## Members and lists
+| Model | Use for | Behavior |
+|---|---|---|
+| **Instant** | Switches, selects, radio groups with low stakes | Applies on change; a status line or toast confirms; Undo for 5 seconds when the change is not trivially reversible |
+| **Explicit** | Text fields, multi-field forms, anything with validation or cost | Save is disabled until something changes; a sticky bar "Unsaved changes · Discard · Save" appears when the user scrolls away; leaving warns |
 
-Follow /ui-tables. Include invite with role selection, pending invites with resend and revoke, role change with a confirmation when downgrading an admin.
+```ts
+// instant save with undo
+async function toggle(key: string, next: boolean) {
+  setValue(key, next);                                        // optimistic
+  try { await api.patch('/settings', { [key]: next }); toast(`${label(key)} ${next ? 'on' : 'off'}`, { undo: () => toggle(key, !next) }); }
+  catch { setValue(key, !next); toast(`Could not change ${label(key)}. Try again.`, { tone: 'error' }); }
+}
+```
 
-## States
+Never a floating "Save" pill that covers content, and never a page-wide Save for a page of instant switches.
 
-- Loading: skeleton rows matching the final layout.
-- Save in progress: control disabled, spinner in the Save button, button width unchanged.
-- Save error: message under the field that failed, input value kept.
-- Permission-limited: controls visible but disabled with a line saying who can change them.
+## 3. Destructive actions
 
-## Done when
+- Describe the consequence in the row: "Delete the workspace and its 14 projects. This cannot be undone."
+- Confirm in an alert dialog (see /ui-dialogs). For irreversible deletes, ask the user to type the name to confirm.
+- The confirm button uses the danger token and names the action: "Delete workspace".
+- Prefer reversible actions: archive with restore, soft delete with a 30-day grace period, shown in the row.
 
-1. /ui-verify PASS on every settings section route.
-2. Every destructive action has a consequence line and a confirmation.
-3. Every section is reachable by URL.
+## 4. Members and lists
+
+Follow /ui-tables. Include:
+- Invite with an email field and a role select, sending on Enter.
+- Pending invites with Resend and Revoke, and the date sent.
+- Role changes confirmed when downgrading an admin or removing the last owner (block the last-owner case with a reason).
+- The current user marked "You" and unable to remove themselves without transferring ownership.
+
+## 5. States
+
+| State | Treatment |
+|---|---|
+| Loading | Skeleton rows at the final row height |
+| Saving | The control disabled with progress; the Save button keeps its width |
+| Saved | A status line ("All changes saved") or a toast; never silent |
+| Error | Under the field that failed, the value kept, the reason in words |
+| Permission-limited | Controls visible but disabled, with "Only owners can change this" |
+| Plan-limited | The control visible with the plan that unlocks it and a link to upgrade |
+
+## Traps
+
+| Trap | Why it fails | Do instead |
+|---|---|---|
+| Checkboxes with no label tied to them | Screen readers announce "checkbox"; the click target is tiny | Label the row, `role="switch"` |
+| One-word labels ("Digest") | People cannot predict what changes | Label plus what it does and when |
+| Instant and explicit saves mixed | People lose changes or save by accident | One model per section |
+| Floating Save button | Covers content; unclear what it saves | Disabled Save in the section, sticky unsaved bar |
+| "Are you sure?" for deletes | Says nothing about the consequence | Name the object and what is lost |
+| Settings only reachable by clicking | Support cannot link to them | A URL per section |
+
+## Must pass before done
+
+1. /ui-verify passes on every settings section route.
+2. Every destructive action has a consequence line and a confirmation; the last owner cannot be removed.
+3. Every section is reachable by URL; every change shows that it saved.
+
+## Hand off
+
+- /ui-forms for text fields and validation, /ui-tables for member lists.
+- /ui-dialogs for confirmations, /ui-toasts for save confirmations with undo.
+- /ui-navigation for the settings sidebar.
+
+Worked example with the measured before and after, the changes and the code diff: `references/example.md`.

@@ -1,0 +1,29 @@
+{
+  "request": "the payouts page jumps while it loads",
+  "shift": true,
+  "assets": [
+    "photo.jpg"
+  ],
+  "changes": [
+    [
+      "Hero image",
+      "No width or height: zero height until its first bytes arrive from the CMS",
+      "width=\"640\" height=\"400\" with height: auto, so the box is reserved from the first frame"
+    ],
+    [
+      "Promo banner",
+      "Prepended to the page 1.5 s after load",
+      "Placed into a slot with min-height: 96px that exists from first paint"
+    ],
+    [
+      "Tested on",
+      "A fast laptop, where nothing moved",
+      "Slow 4G with a 4× slower CPU at 375 px, before and after"
+    ],
+    [
+      "Proof",
+      "None",
+      "Two recordings under the same conditions and a compare report"
+    ]
+  ]
+}

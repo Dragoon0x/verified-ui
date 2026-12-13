@@ -1,0 +1,9 @@
+{
+  "request": "expand a customer card into its details",
+  "changes": [
+    ["Technique", "Transition width and height for 500 ms: layout every frame, text reflows as it grows", "FLIP: lay out the final card once, then scale it from the small card over 280 ms"],
+    ["Properties", "width, height", "transform and opacity"],
+    ["Details", "Two loose lines", "A definition list: open invoices, billing email, city"],
+    ["Replay", "None", "Open again restarts the expansion"]
+  ]
+}

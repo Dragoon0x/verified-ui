@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .inv { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .badge-open { background: var(--warn-tint); color: var(--text); }
+  .badge .icon { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <h1>Invoices</h1>
+    <ul style="list-style:none;padding:0">
+      <li class="inv"><div><p>INV-1042</p><p class="small muted">Due 12 March</p></div><span class="badge badge-pass"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-9"/></svg>Paid</span></li>
+      <li class="inv"><div><p>INV-1041</p><p class="small muted">Due 2 March</p></div><span class="badge badge-fail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3v.5"/><circle cx="12" cy="12" r="9"/></svg>Overdue</span></li>
+      <li class="inv"><div><p>INV-1040</p><p class="small muted">Due 28 March</p></div><span class="badge badge-open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open</span></li>
+    </ul>
+  </main>
+</body>
+</html>

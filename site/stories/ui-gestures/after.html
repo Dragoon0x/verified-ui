@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments to review</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .swipe { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--fail-tint); }
+  .swipe .under { position: absolute; inset: 0 16px 0 auto; display: flex; align-items: center; color: var(--fail); font-size: var(--fs-m); font-weight: 500; }
+  .swipe .over { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-md); transition: transform 200ms var(--out); touch-action: pan-y; }
+  .swipe .over.peek { transform: translateX(-96px); }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <div class="stack-s"><h1>Payments to review</h1><p class="small muted">Swipe a row left to archive it, or use its Archive button.</p></div>
+    <ul class="stack-s" style="list-style:none;padding:0">
+      <li class="swipe"><span class="under" aria-hidden="true">Archive</span><div class="over peek"><span>Acme Studio · $1,240.00</span><button class="btn btn-ghost" type="button">Archive</button></div></li>
+      <li class="swipe"><span class="under" aria-hidden="true">Archive</span><div class="over"><span>Field &amp; Co · $860.50</span><button class="btn btn-ghost" type="button">Archive</button></div></li>
+    </ul>
+  </main>
+</body>
+</html>

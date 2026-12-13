@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay INV-1042</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .pair { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 440px">
+    <div class="row between"><h1>Pay INV-1042</h1><a class="btn btn-ghost icon-btn" href="#invoice" aria-label="Back to the invoice"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>
+    <form class="stack" novalidate>
+      <div class="field"><label class="label" for="cc">Card number</label><input class="input" id="cc" inputmode="numeric" autocomplete="cc-number" value="4242 4242 4242" aria-invalid="true" aria-describedby="cc-err"><p class="error" id="cc-err">Card number is 16 digits. You entered 12.</p></div>
+      <div class="pair">
+        <div class="field"><label class="label" for="exp">Expiry</label><input class="input" id="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY"></div>
+        <div class="field"><label class="label" for="cvc">Security code</label><input class="input" id="cvc" inputmode="numeric" autocomplete="cc-csc"></div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Pay $1,240.00</button>
+    </form>
+  </main>
+</body>
+</html>

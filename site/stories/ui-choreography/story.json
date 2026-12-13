@@ -1,0 +1,9 @@
+{
+  "request": "animate the dashboard entrance",
+  "changes": [
+    ["Total time", "2.05 s until the last card lands", "440 ms until the last card lands"],
+    ["Per element", "800 ms, 40 px rise with a 2° rotation", "180 ms, 6 px rise, no rotation"],
+    ["Order", "Heading and cards all fly in", "Heading is still; cards follow at 40 ms steps after 60 ms"],
+    ["Labels", "Same weight as values", "14 px muted label, 20 px tabular value"]
+  ]
+}

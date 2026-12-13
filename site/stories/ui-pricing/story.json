@@ -1,0 +1,10 @@
+{
+  "request": "build the pricing page",
+  "changes": [
+    ["Recommended plan", "Three identical cards", "Growth has a 2 px accent border, a \"Most chosen\" badge and the only filled button"],
+    ["Prices", "$9.99, $29.99, $99.99 at 38 px, 800 weight", "$9, $29, $99 at 32 px in tabular figures, \"per month\" beside them"],
+    ["Features", "Basic features, Advanced features, Everything", "Limits people compare: 30 invoices, unlimited, 3 and 10 seats"],
+    ["Buttons", "Choose, three times, on a violet to pink gradient", "Start with Starter, Start with Growth, Talk to sales"],
+    ["Layout", "Flex row that squeezes three cards on a phone", "Fluid grid: one card per row on phones"]
+  ]
+}

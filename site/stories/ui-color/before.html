@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .l { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .r { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eeeeee; }
+  .r small { color: #aaaaaa; }
+  .st { padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+  .paid { color: #22c55e; background: #f0fdf4; }
+  .late { color: #ef4444; background: #fef2f2; }
+  .open { color: #f59e0b; background: #fffbeb; }
+</style>
+</head>
+<body>
+  <div class="l">
+    <h1>Invoices</h1>
+    <div class="r"><div>INV-1042<br><small>Due 12 March</small></div><span class="st paid">Paid</span></div>
+    <div class="r"><div>INV-1041<br><small>Due 2 March</small></div><span class="st late">Overdue</span></div>
+    <div class="r"><div>INV-1040<br><small>Due 28 March</small></div><span class="st open">Open</span></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "request": "build the invoices table",
+  "changes": [
+    ["Width", "table width: 760px, the phone scrolls the whole page sideways", "The table scrolls inside a keyboard-reachable region; the page stays put"],
+    ["Header", "A bold first row of td cells in #999999 (2.8:1 on white)", "thead with th scope=\"col\" in --muted"],
+    ["Amounts", "$1240, $860.5, $12500, left aligned", "$1,240.00, $860.50, $12,500.00, right aligned in tabular figures"],
+    ["Dates", "2024-03-01", "1 Mar 2024"],
+    ["Status", "Lowercase words", "Badges: Paid in pass colors, Overdue in fail colors, Sent neutral"]
+  ]
+}

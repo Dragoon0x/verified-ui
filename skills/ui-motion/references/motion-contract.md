@@ -60,7 +60,7 @@ Springs settle; durations do not apply to them. Keep settle time under 600 ms fo
 
 - A second trigger mid-animation reverses from the current value. It never jumps to the start.
 - Use springs or WAAPI `animation.reverse()` and read current computed transform before starting a new one.
-- Drags follow the pointer 1:1 with no easing. On release, use velocity: project the end position `x + v * 0.2` (v in px/ms × 1000 for px/s systems) and snap to the nearest valid point.
+- Drags follow the pointer 1:1 with no easing. On release, project where the throw would land, `x + v × 0.2` with v in px/s (about 200 ms of travel), snap to the nearest valid point, and hand the release velocity to the spring.
 
 ## 7. Origin and direction
 

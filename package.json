@@ -1,7 +1,7 @@
 {
   "name": "verified-ui",
-  "version": "1.1.0",
-  "description": "46 UI skills for coding agents that check their own work: 17 measured checks plus a visual judge.",
+  "version": "1.2.0",
+  "description": "47 UI skills for coding agents that check their own work: 17 measured checks, a throttled layout-shift recorder with video, a frame recorder and a visual judge.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -11,13 +11,14 @@
     "bin",
     "skills",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Dragoon0x/verified-ui.git"
   },
-  "homepage": "https://github.com/Dragoon0x/verified-ui#readme",
+  "homepage": "https://verified-ui.vercel.app/",
   "bugs": "https://github.com/Dragoon0x/verified-ui/issues",
   "keywords": [
     "ui",
@@ -28,7 +29,11 @@
     "codex",
     "accessibility",
     "design-system",
-    "playwright"
+    "playwright",
+    "layout-shift",
+    "cls",
+    "motion",
+    "web-vitals"
   ],
   "engines": {
     "node": ">=18"
@@ -37,7 +42,8 @@
     "test": "node tests/run.mjs",
     "test:quick": "node tests/run.mjs --quick",
     "lint:skills": "node tests/lint-skills.mjs",
-    "site:build": "node site/build.mjs"
+    "site:build": "node site/build.mjs",
+    "stories": "node site/stories/measure.mjs && node site/stories/examples.mjs && node site/build.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",

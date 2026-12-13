@@ -1,4 +1,4 @@
-// Verified UI site data: 46 skills, groups, workflows.
+// Verified UI site data: 47 skills, groups, workflows.
 window.VUI = {
   groups: [
     { id: 'setup', n: '01', t: 'Set up', line: 'Read the project and set the system every screen inherits.' },
@@ -12,6 +12,7 @@ window.VUI = {
     { id: 'install', t: 'Install' },
     { id: 'problems', t: 'Find by problem' },
     { id: 'workflows', t: 'Workflows' },
+    { id: 'stories', t: 'Before and after' },
     { id: 'standard', t: 'The standard' },
     { id: 'proof', t: 'Proof' },
   ],
@@ -176,6 +177,10 @@ window.VUI = {
       req: ['Test with real data', 'What breaks with long names?', 'Stress test the dashboard'],
       does: ['Builds a stress fixture for every field type', 'Runs it at four widths, zoom and slow network', 'Records every break with element and value', 'Keeps the fixture for next time'],
       checks: ['Overflow at 320 px', 'Layout shift', 'Runtime'], rel: ['ui-layout', 'ui-tables', 'ui-verify'] },
+    { id: 'ui-layout-shift', g: 'review', t: 'Layout shift', line: 'Records the page on a slow phone, names what moved and why, and proves the fix with before and after video.',
+      req: ['The page jumps while it loads', 'Buttons move before I can tap them', 'Lighthouse says CLS is too high'],
+      does: ['Records on slow 4G with a 4× slower CPU at 375 and 1440 px', 'Scripts clicks, typing and scrolling that load content', 'Names the culprit and cause of every shift, biggest first', 'Re-records under the same conditions and compares before and after'],
+      checks: ['Layout shift on slow 4G under 0.1', 'Before and after recording', 'No new shift causes'], rel: ['ui-loading-motion', 'ui-typography', 'ui-stress'] },
     { id: 'ui-a11y', g: 'review', t: 'Accessibility', line: 'Keyboard, screen reader, zoom and touch, tested like a user, beyond what scanners catch.',
       req: ['Make it accessible', 'Keyboard navigation is broken', 'Audit for WCAG'],
       does: ['Fixes every automated finding first', 'Keyboard pass on every route', 'Landmarks, headings and native elements', 'Screen reader spot check on the main flow'],
@@ -203,17 +208,17 @@ window.VUI = {
   ],
   workflows: [
     { t: 'New product UI', line: 'From empty repo to a verified first release.', steps: ['ui-profile', 'ui-layout', 'ui-landing', 'ui-empty-states', 'ui-micro', 'ui-verify', 'ui-ship'] },
-    { t: 'Audit and repair', line: 'Measure first, then fix what the numbers and the judge find.', steps: ['ui-verify', 'ui-critique', 'ui-layout', 'ui-stress', 'ui-verify'] },
+    { t: 'Audit and repair', line: 'Measure first, then fix what the numbers and the judge find.', steps: ['ui-verify', 'ui-critique', 'ui-layout', 'ui-stress', 'ui-layout-shift', 'ui-verify'] },
     { t: 'Motion polish', line: 'Cut what does not help, tune what does.', steps: ['ui-motion-audit', 'ui-micro', 'ui-springs', 'ui-choreography', 'ui-reduced-motion', 'ui-motion-perf', 'ui-verify'] },
     { t: 'Mobile-first app', line: 'Native feel on small screens.', steps: ['ui-profile', 'ui-navigation', 'ui-sheets', 'ui-gestures', 'ui-a11y', 'ui-verify'] },
     { t: 'Design system', line: 'Tokens and rules every screen inherits.', steps: ['ui-profile', 'ui-typography', 'ui-color', 'ui-layout', 'ui-icons', 'ui-dark-mode', 'ui-verify'] },
-    { t: 'Launch page', line: 'Facts, page, motion budget, gate.', steps: ['ui-copy', 'ui-landing', 'ui-scroll-motion', 'ui-verify', 'ui-ship'] },
+    { t: 'Launch page', line: 'Facts, page, motion budget, gate.', steps: ['ui-copy', 'ui-landing', 'ui-scroll-motion', 'ui-layout-shift', 'ui-verify', 'ui-ship'] },
   ],
   checks: [
     ['Accessibility', 'axe scan', '0 serious or critical'],
     ['Keyboard', 'Visible focus on every Tab stop', 'no invisible focus'],
     ['Contrast', 'Text against its background', '≥ 4.5:1 body, ≥ 3:1 large'],
-    ['Layout', 'Layout shift after load and scroll', '< 0.1'],
+    ['Layout', 'Layout shift after load and scroll, also on slow 4G with 4× CPU', '< 0.1'],
     ['Layout', 'Horizontal overflow', 'none at 320 px'],
     ['Touch', 'Tap targets on mobile', '≥ 44 × 44 px'],
     ['Type', 'Font families', '≤ 2 text, ≤ 1 code'],

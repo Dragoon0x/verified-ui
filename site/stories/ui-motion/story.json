@@ -1,0 +1,9 @@
+{
+  "request": "add motion to the invoice list",
+  "changes": [
+    ["Hover", "transition: all 600ms; margin-left and padding grow, so rows reflow", "transform: translateX(4px) and background over 120 ms; nothing reflows"],
+    ["Live dot", "Pulses forever, even with reduced motion on", "Still dot plus \"Live, updated 09:41\""],
+    ["Easing", "ease-in-out, slow to start", "cubic-bezier(0.22, 1, 0.36, 1): fast in, soft landing"],
+    ["Reduced motion", "Ignored", "Durations drop to 1 ms under prefers-reduced-motion"]
+  ]
+}

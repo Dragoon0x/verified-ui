@@ -1,0 +1,10 @@
+{
+  "request": "build the sign-in page",
+  "changes": [
+    ["Fields", "Placeholders \"Email or username\" and \"Password\"", "Labels, type=\"email\", autocomplete username and current-password so managers fill them"],
+    ["Password", "No way to check what you typed", "A Show button tied to the field with aria-controls"],
+    ["Reset link", "12 px #9ca3af \"Forgot password?\" (2.5:1 on white)", "A 44 px \"Reset password\" link beside the label"],
+    ["Button", "\"Login\" on a violet gradient", "\"Sign in\", matching the page title"],
+    ["Heading", "Welcome back 👋", "Sign in to Northbill"]
+  ]
+}

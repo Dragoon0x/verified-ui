@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .toasts { position: fixed; left: 16px; right: 16px; bottom: 16px; display: grid; justify-items: center; pointer-events: none; }
+  .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: 440px; padding: 8px 8px 8px 16px; border-radius: var(--r-md); background: var(--ink); color: var(--on-ink); font-size: var(--fs-m); box-shadow: var(--shadow-3); animation: up 200ms var(--out); }
+  .toast .btn { color: var(--on-ink); border-color: transparent; background: transparent; }
+  @keyframes up { from { opacity: 0; transform: translateY(8px); } }
+</style>
+</head>
+<body>
+  <main class="page stack-s" style="max-width: 640px"><h1>INV-1042</h1><p>Acme Studio · $1,240.00 · due 12 March</p><p>Payment link sent to ap@acme.studio.</p><p><button class="btn" type="button">Send reminder</button></p></main>
+  <div class="toasts" role="status" aria-live="polite" id="toasts"></div>
+  <script>setTimeout(() => { document.getElementById('toasts').innerHTML = '<div class="toast">Reminder sent to ap@acme.studio<button class="btn" type="button">Undo</button></div>'; }, 900);</script>
+</body>
+</html>

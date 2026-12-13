@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results for acme</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .hit { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .hit a { flex: 1; display: flex; align-items: center; min-height: 44px; font-weight: 500; }
+  mark { background: var(--warn-tint); color: inherit; border-radius: var(--r-sm); }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <form role="search" class="field" action="#">
+      <label class="label" for="q">Search invoices and customers</label>
+      <input class="input" id="q" type="search" value="acme" autocomplete="off" aria-describedby="count">
+    </form>
+    <p class="small muted" id="count" role="status">3 results for "acme"</p>
+    <ul style="list-style:none;padding:0">
+      <li class="hit"><a href="#c1"><mark>Acme</mark> Studio</a><span class="badge">Customer</span></li>
+      <li class="hit"><a href="#i1">INV-1042 · <mark>Acme</mark> Studio · $1,240.00</a><span class="badge">Invoice</span></li>
+      <li class="hit"><a href="#i2">INV-0988 · <mark>Acme</mark> Studio · $860.00</a><span class="badge">Invoice</span></li>
+    </ul>
+  </main>
+</body>
+</html>

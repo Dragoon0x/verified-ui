@@ -1,0 +1,9 @@
+{
+  "request": "add a loading state to the invoice list",
+  "changes": [
+    ["Placeholder", "A spinner plus two shimmer bars for a five-row list", "Five skeleton rows at the real 48 px row height"],
+    ["Arrival", "Five 49 px rows replace a short placeholder: the text below jumps", "Rows replace bones of the same height: nothing below moves"],
+    ["Motion", "Spinner at 800 ms and shimmer at 1.4 s, both forever", "A slow 1.6 s opacity breathe, removed under reduced motion"],
+    ["Status", "None", "\"Loading 5 invoices…\" then \"5 invoices\" in a status region, aria-busy on the list"]
+  ]
+}

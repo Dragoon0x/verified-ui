@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .detail { transform-origin: top left; }
+  .detail.flip { animation: grow 280ms var(--out); }
+  @keyframes grow { from { transform: translate(0, 0) scale(var(--sx, 0.4), var(--sy, 0.5)); opacity: 0.6; } }
+  .detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; font-size: var(--fs-m); }
+  .detail dt { color: var(--muted); }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <div class="row between"><h1>Customers</h1><button class="btn" type="button" id="again">Open again</button></div>
+    <section class="card detail flip stack-s" id="d" aria-labelledby="cn">
+      <h2 id="cn">Acme Studio</h2>
+      <dl><dt>Open invoices</dt><dd class="num">3 · $4,120.00</dd><dt>Billing email</dt><dd>ap@acme.studio</dd><dt>City</dt><dd>London</dd></dl>
+    </section>
+  </main>
+  <script>
+    // FLIP: the card is laid out once at its final size, then scaled from where it started
+    document.getElementById('again').addEventListener('click', () => { const d = document.getElementById('d'); d.classList.remove('flip'); void d.offsetWidth; d.classList.add('flip'); });
+  </script>
+</body>
+</html>

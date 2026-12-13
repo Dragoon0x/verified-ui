@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northbill</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .side { position: fixed; top: 0; bottom: 0; left: 0; width: 56px; padding-top: 12px; background: #1f2937; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .side a { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; color: #6b7280; }
+  .side a.on { color: #ffffff; }
+  .side svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .main { margin-left: 56px; padding: 24px 16px; }
+</style>
+</head>
+<body>
+  <nav class="side">
+    <a class="on" href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a>
+    <a href="#invoices"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg></a>
+    <a href="#customers"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+    <a href="#settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></a>
+  </nav>
+  <div class="main"><h1>Home</h1><p>Three invoices are waiting for payment.</p></div>
+</body>
+</html>

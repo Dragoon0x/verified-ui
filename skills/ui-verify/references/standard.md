@@ -7,7 +7,7 @@ Every check is measured on the rendered page or the source, never guessed. A pag
 | 1 | Accessibility | axe scan | 0 serious or critical violations | 375, 1440 |
 | 2 | Keyboard | Focus visible | Every Tab stop (up to 25 per route) shows a visible outline or a visible style change | 1440 |
 | 3 | Contrast | Text contrast | ≥ 4.5:1 body, ≥ 3:1 large text (24 px, or 18.66 px bold) | 375, 1440 |
-| 4 | Layout | Cumulative layout shift | < 0.1 after load and a full scroll | 375, 1440 |
+| 4 | Layout | Cumulative layout shift (largest session window, input excluded) | < 0.1 after load and a full scroll, and again on slow 4G with 4× CPU | 375, 1440; throttled at 375 |
 | 5 | Layout | Horizontal overflow | None at 320 px. Content inside its own scroll container is exempt | 320 |
 | 6 | Touch | Tap targets | ≥ 44 × 44 px. Inline links inside running text, and checkboxes with a 44 px label, are exempt | 375 |
 | 7 | Type | Families | ≤ 2 text families, ≤ 1 code family | all |
@@ -39,7 +39,7 @@ Every check is proven by the fixture suite in `tests/run.mjs`: one page per chec
 
 **3. Contrast.** Move the text to a darker or lighter token (`textMuted` exists for this, and every preset's `textMuted` passes 4.5:1 on `bg` and `surface`). Never fix contrast by making text bolder alone.
 
-**4. Layout shift.** Reserve space: width and height on images and video, `aspect-ratio` on media boxes, fixed heights on skeletons that match loaded content, `font-display: optional` or size-adjusted fallbacks for web fonts. Never insert banners above content after load.
+**4. Layout shift.** Measured the way field data measures it: the largest burst of shifts no more than 1 s apart and no longer than 5 s, ignoring shifts within 500 ms of a tap or key press. The page is loaded, settled and scrolled top to bottom at 375 and 1440 px, then loaded again at 375 px on slow 4G (150 ms round trip, 1.6 Mbps) with the CPU 4× slower, because late images, fonts and data shift a page on a phone long before they do on a laptop. Each finding names the network, the value and the likely culprit: `unsized media`, `inserted above`, `web font swap`, `resized` or `moved`. Fix: width and height (or `aspect-ratio`) on every image, video and iframe; a reserved slot with the final min-height for banners, ads and late data; skeletons with the real row count and height; `font-display: optional` or a size-adjusted fallback for web fonts; never insert content above what the reader is looking at. For a recording with video and a before/after proof, run /ui-layout-shift. `--throttle off` skips the throttled pass; `--throttle slow-3g` makes it harsher.
 
 **5. Overflow.** The finding lists the element sticking out. Typical causes: fixed widths (`w-[420px]`, `width: 420px`), grids without a mobile column count, long unbroken strings, tables without a scroll container. Fix with `max-width: 100%`, responsive columns, `min-width: 0` on flex children, `overflow-wrap: anywhere` for user content, `overflow-x: auto` wrappers for tables.
 

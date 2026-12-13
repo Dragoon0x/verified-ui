@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .p { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .row-s { position: relative; overflow: hidden; height: 60px; margin: 8px 0; border-radius: 8px; background: #ef4444; }
+  .card-g { position: absolute; left: 0; right: 0; top: 0; height: 60px; padding: 18px; background: #ffffff; border: 1px solid #eeeeee; border-radius: 8px; transition: left 400ms; }
+  .card-g.swiped { left: -120px; }
+</style>
+</head>
+<body>
+  <div class="p">
+    <h1>Payments to review</h1>
+    <p class="small">Swipe left to archive.</p>
+    <div class="row-s"><div class="card-g swiped">Acme Studio · $1,240.00</div></div>
+    <div class="row-s"><div class="card-g">Field &amp; Co · $860.50</div></div>
+  </div>
+</body>
+</html>

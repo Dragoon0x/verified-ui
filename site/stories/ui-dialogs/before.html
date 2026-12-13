@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .ov { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.6); }
+  .m { width: 340px; padding: 22px; border-radius: 14px; background: #ffffff; text-align: center; animation: pop 600ms cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+  @keyframes pop { from { transform: scale(0.5); opacity: 0; } }
+  .m .x { float: right; border: 0; background: none; }
+  .m .ok { margin-top: 14px; padding: 8px 18px; border: 0; border-radius: 6px; background: #3b82f6; color: #ffffff; }
+</style>
+</head>
+<body>
+  <main class="page stack-s" style="max-width: 640px"><h1>Invoices</h1><p>128 invoices, 4 overdue.</p></main>
+  <div class="ov"><div class="m"><button class="x" type="button">×</button><h2>Are you sure?</h2><p>This action cannot be undone.</p><button class="ok" type="button">OK</button> <button type="button">Cancel</button></div></div>
+</body>
+</html>

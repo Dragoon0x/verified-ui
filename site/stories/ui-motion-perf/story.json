@@ -1,0 +1,9 @@
+{
+  "request": "the customer cards stutter on hover",
+  "changes": [
+    ["Lift", "top: -6px: layout and paint on every frame", "transform: translateY(-4px): compositor only"],
+    ["Shadow", "box-shadow animated from small to large: repaint every frame", "A second, larger shadow on a pseudo-element that only fades its opacity"],
+    ["will-change", "top, box-shadow, filter, width on six cards at all times", "None: transform and opacity are already cheap"],
+    ["Transitions", "top, box-shadow, filter and width at 300 ms", "transform and opacity at 200 ms"]
+  ]
+}

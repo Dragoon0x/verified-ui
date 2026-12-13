@@ -1,0 +1,10 @@
+{
+  "request": "add a delete confirmation",
+  "changes": [
+    ["Question", "Are you sure? This action cannot be undone.", "Delete invoice INV-1042? Names the invoice, the amount and what is kept"],
+    ["Buttons", "OK and Cancel", "Keep invoice (focused first) and Delete invoice in the danger color"],
+    ["Close ×", "A glyph with no accessible name", "Removed: Keep invoice and Escape close it"],
+    ["Semantics", "A centered div", "role=\"alertdialog\" with aria-modal, labelled and described"],
+    ["Entrance", "600 ms from scale(0.5) with a back-out overshoot", "200 ms from scale(0.96) with opacity"]
+  ]
+}

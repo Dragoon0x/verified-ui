@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing</title>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; margin: 0; background: #fff; color: #111; }
+  .hero { text-align: center; padding: 70px 22px 50px; background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; }
+  .hero h1 { font-size: 52px; margin: 0 0 18px; background: linear-gradient(90deg, #fff, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: 19px; max-width: 900px; margin: 0 auto; line-height: 1.25; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 50px 30px; max-width: 1100px; margin: 0 auto; }
+  .card { border: 1px solid #eee; border-radius: 18px; padding: 30px; text-align: center; transition: all .6s; }
+  .card:hover { transform: translateY(-6px); }
+  .card h3 { font-size: 22px; margin: 10px 0; }
+  .price { font-size: 40px; font-weight: 800; }
+  .muted { color: #b5b5b5; font-size: 13px; }
+  .card p { font-size: 15px; line-height: 1.3; }
+  .card a { display: inline-block; margin-top: 14px; padding: 6px 12px; font-size: 12px; background: #7c3aed; color: #fff; border-radius: 6px; text-decoration: none; }
+  .faq { text-align: center; padding: 30px; }
+  .faq p { max-width: 1000px; margin: 0 auto; font-size: 17px; color: #9a9a9a; }
+  .wide { width: 420px; margin: 20px auto; height: 10px; background: #eee; }
+  .pulse { width: 10px; height: 10px; border-radius: 50%; background: #a855f7; margin: 0 auto; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { width: 16px; height: 16px; } }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <h1>Unlock the power of seamless billing</h1>
+    <p>Supercharge your workflow with our cutting-edge, all-in-one platform that empowers teams to revolutionize the way they manage subscriptions, invoices, and payments across every market, effortlessly and at scale, so you can focus on what really matters most to your business.</p>
+  </section>
+  <div class="pulse"></div>
+  <section class="grid">
+    <div class="card"><svg width="24" height="24"><circle cx="12" cy="12" r="10" fill="#a855f7"/></svg><h3>🚀 Starter</h3><div class="price">$9</div><p class="muted">per month</p><p>Everything you need to get started with billing for your small project today.</p><a href="#">Get started</a></div>
+    <div class="card"><svg width="24" height="24"><circle cx="12" cy="12" r="10" fill="#a855f7"/></svg><h3>⚡ Pro</h3><div class="price">$29</div><p class="muted">per month</p><p>Take your business to the next level with advanced automation and reporting.</p><a href="#">Get started</a></div>
+    <div class="card"><svg width="24" height="24"><circle cx="12" cy="12" r="10" fill="#a855f7"/></svg><h3>🏢 Enterprise</h3><div class="price">$99</div><p class="muted">per month</p><p>World-class security and support for teams that need robust, scalable billing.</p><a href="#">Contact sales</a></div>
+  </section>
+  <section class="faq">
+    <h2 style="font-size:30px">Questions?</h2>
+    <p>Our state-of-the-art support team is here to help you with any questions you may have about plans, billing cycles, refunds, taxes, invoices, payment methods, and anything else related to your subscription or account settings.</p>
+    <div class="wide"></div>
+    <p style="font-size:11px">Lorem ipsum dolor sit amet. Contact john doe at example.com</p>
+  </section>
+</body>
+</html>

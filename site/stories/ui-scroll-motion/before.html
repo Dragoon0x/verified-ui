@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northbill</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .hero { height: 260px; display: grid; place-items: center; background: linear-gradient(120deg, #e0e7ff, #fae8ff, #e0e7ff); background-size: 300% 300%; animation: drift 8s ease infinite; }
+  @keyframes drift { 50% { background-position: 100% 50%; } }
+  .sec { max-width: 640px; margin: 60px auto; padding: 0 16px; animation: rise 1200ms ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(120px); } }
+</style>
+</head>
+<body>
+  <div class="hero"><h1>Northbill</h1></div>
+  <section class="sec"><h2>Payment links</h2><p>Customers pay by card or bank transfer from the invoice email.</p></section><section class="sec"><h2>Reminders</h2><p>Polite reminders at 1, 7 and 14 days late.</p></section><section class="sec"><h2>Payouts</h2><p>Money lands in your bank two business days after payment.</p></section>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "request": "chart monthly revenue",
+  "changes": [
+    ["Takeaway", "Revenue 📈", "The finding as the subtitle: March is up 18% on February"],
+    ["Values", "None: read them off bar heights", "Direct labels on every bar: $32k, $40k, $44k, $52k"],
+    ["Emphasis", "Four violet shades, darkest last", "Gray bars with the current month in the accent color"],
+    ["Axis text", "10 px #bbbbbb (1.9:1 on white)", "12 px --muted"],
+    ["Screen readers", "An unlabeled SVG", "role=\"img\" with a title and a description listing all four values"],
+    ["Legend", "One swatch for one series", "Removed: the title says what is plotted"]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "request": "confirm when a reminder is sent",
+  "changes": [
+    ["Placement", "Prepended to the page 0.9 s later, pushing everything down", "A fixed region at the bottom: nothing moves"],
+    ["Message", "✅ Saved successfully!", "Reminder sent to ap@acme.studio"],
+    ["Recovery", "None", "Undo, inside the toast"],
+    ["Screen readers", "Silent", "role=\"status\" with aria-live=\"polite\""],
+    ["Color", "#16a34a on #dcfce7 (3.0:1)", "--on-ink on --ink (16.3:1)"]
+  ]
+}

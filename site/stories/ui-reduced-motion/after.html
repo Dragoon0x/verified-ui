@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northbill</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .ticker { overflow: hidden; border-bottom: 1px solid var(--border); }
+  .ticker ul { display: flex; gap: 32px; width: max-content; margin: 0; padding: 12px 16px; list-style: none; font-size: var(--fs-m); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker ul { animation: slide 40s linear infinite; }
+    .ticker:hover ul, .ticker:focus-within ul { animation-play-state: paused; }
+  }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .hero { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
+</style>
+</head>
+<body>
+  <section class="ticker" aria-label="Recent payments"><ul><li>Acme Studio paid $1,240</li><li>Field &amp; Co paid $860</li><li>Oak Dental paid $12,500</li><li>Lumen Labs paid $420</li></ul></section>
+  <div class="hero"><h1>Get paid two days after you invoice</h1></div>
+</body>
+</html>

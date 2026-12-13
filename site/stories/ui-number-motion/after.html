@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .amount { font-size: var(--fs-xl); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 7ch; }
+  .amount.tick { animation: tick 240ms var(--out); }
+  @keyframes tick { from { opacity: 0.4; transform: translateY(4px); } }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <h1>Balance</h1>
+    <div class="row-l"><span class="amount" id="a" aria-live="polite">$46,970</span><span class="badge badge-pass">Up $1,240 today</span></div>
+    <p><button class="btn" type="button" id="pay">Record a $1,240 payment</button></p>
+  </main>
+  <script>
+    let v = 46970; const a = document.getElementById('a');
+    const show = () => { a.textContent = '$' + v.toLocaleString('en-US'); a.classList.remove('tick'); void a.offsetWidth; a.classList.add('tick'); };
+    document.getElementById('pay').addEventListener('click', () => { v += 1240; show(); });
+    setTimeout(() => { v += 1240; show(); }, 600);
+  </script>
+</body>
+</html>

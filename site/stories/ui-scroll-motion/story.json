@@ -1,0 +1,10 @@
+{
+  "request": "add scroll animations to the landing page",
+  "changes": [
+    ["Hero", "Gradient background drifting forever (8 s loop)", "Still: the headline and one line of what it does"],
+    ["Sections", "Rise 120 px over 1200 ms", "Rise 16 px, tied to scroll position with animation-timeline: view()"],
+    ["Timing", "On a timer: sections below the fold animate before anyone sees them", "Runs as each section enters the viewport, finished by 40% of its entry"],
+    ["Reduced motion", "Ignored", "Only inside prefers-reduced-motion: no-preference"],
+    ["Old browsers", "Same", "Without scroll timelines the content simply shows"]
+  ]
+}

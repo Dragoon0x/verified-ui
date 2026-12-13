@@ -1,0 +1,9 @@
+{
+  "request": "is the invoice page ready to ship?",
+  "changes": [
+    ["Runtime", "ReferenceError: invoice is not defined, the pay link never renders", "No errors; the link renders and is upgraded when payment data exists"],
+    ["Title", "None: the tab and history show the URL", "INV-1042 · Northbill, plus a description"],
+    ["Pay action", "An empty paragraph", "A 44 px \"Pay $1,240.00\" button"],
+    ["Gate", "Shipped because it looked fine locally", "Shipped after a PASS verdict on every route"]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "request": "add a command menu",
+  "changes": [
+    ["Input", "Placeholder only, outline: none", "A label for screen readers, role=\"combobox\" wired to the list, visible focus"],
+    ["Results", "Plain divs", "role=\"listbox\" with role=\"option\" rows; the active row is aria-activedescendant"],
+    ["Rows", "13 px text, about 32 px tall", "14 px text, 44 px tall"],
+    ["Shortcuts", "11 px #c0c0c0 (1.8:1 on white)", "12 px --muted in a key outline"],
+    ["Wording", "Settings, Export to CSV", "Verbs first: Open settings, Export invoices to CSV"]
+  ]
+}

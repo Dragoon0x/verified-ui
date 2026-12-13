@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .dash { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .k { padding: 14px; border: 1px solid #eeeeee; border-radius: 8px; }
+  .k .l { font-size: 11px; color: #999999; text-transform: uppercase; }
+  .k .v { font-size: 26px; font-weight: 700; }
+  .k .d { font-size: 13px; color: #22c55e; }
+  .k .d.neg { color: #ef4444; }
+  .note { margin-top: 18px; font-size: 15px; color: #888888; }
+</style>
+</head>
+<body>
+  <div class="dash">
+    <h1>Overview</h1>
+    <div class="kpis">
+      <div class="k"><div class="l">Revenue</div><div class="v">$48210.5</div><div class="d">▲ 12%</div></div>
+      <div class="k"><div class="l">Invoices</div><div class="v">1118</div><div class="d">▲ 4%</div></div>
+      <div class="k"><div class="l">Overdue</div><div class="v">4</div><div class="d neg">▼ 2</div></div>
+      <div class="k"><div class="l">Avg days to pay</div><div class="v">11.333</div><div class="d">▲ 0.5</div></div>
+    </div>
+    <div class="note">Data updated just now.</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .dim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); }
+  .sheet { position: fixed; left: 0; right: 0; bottom: -420px; height: 360px; padding: 20px; background: #ffffff; border-radius: 16px 16px 0 0; transition: bottom 600ms ease; }
+  .sheet.open { bottom: 0; }
+  .x { position: absolute; top: 12px; right: 12px; border: 0; background: none; font-size: 18px; }
+</style>
+</head>
+<body>
+  <main class="page stack-s" style="max-width: 640px"><h1>Invoices</h1><p>128 invoices, 4 overdue.</p></main>
+  <div class="dim"></div>
+  <div class="sheet open"><button class="x" type="button">✕</button><h2>Filter</h2><p>Status: Overdue</p><p>Customer: Any</p><button type="button" style="margin-top:12px">Apply</button></div>
+</body>
+</html>

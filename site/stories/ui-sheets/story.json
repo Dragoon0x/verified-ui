@@ -1,0 +1,10 @@
+{
+  "request": "build a filter bottom sheet",
+  "changes": [
+    ["Motion", "transition: bottom 600ms: layout on every frame", "transform: translateY over 280 ms"],
+    ["Semantics", "A plain div", "role=\"dialog\", aria-modal and a labelled title"],
+    ["Close", "A ✕ glyph with no name", "\"Close filters\" icon button, 44 × 44 px"],
+    ["Height", "Fixed 360 px", "max-height: 85vh and scrolls inside"],
+    ["Action", "Apply", "Show 4 invoices: the result count on the button"]
+  ]
+}

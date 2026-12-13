@@ -1,0 +1,30 @@
+{
+  "request": "color the invoice status badges",
+  "changes": [
+    [
+      "Paid",
+      "#22c55e on #f0fdf4 (2.2:1)",
+      "--pass on --pass-tint (4.7:1) with a check icon"
+    ],
+    [
+      "Overdue",
+      "#ef4444 on #fef2f2 (3.4:1)",
+      "--fail on --fail-tint (4.5:1) with an alert icon"
+    ],
+    [
+      "Open",
+      "#f59e0b on #fffbeb (2.1:1)",
+      "Body text on --warn-tint (15.2:1) with a clock icon"
+    ],
+    [
+      "Due dates",
+      "#aaaaaa (2.3:1)",
+      "--muted (6.9:1)"
+    ],
+    [
+      "Meaning",
+      "Color only",
+      "Color, icon and word: readable in grayscale and with color blindness"
+    ]
+  ]
+}

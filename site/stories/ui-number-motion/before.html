@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .b { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .amt { display: inline-block; font-size: 44px; font-weight: 800; transition: all 1s; }
+  .row-b { display: flex; align-items: baseline; gap: 10px; }
+  .chip { padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #16a34a; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="b"><h1>Balance</h1><div class="row-b"><span class="amt" id="a">$0</span><span class="chip">+$1,240 today</span></div></div>
+  <script>
+    const el = document.getElementById('a'), end = 48210, t0 = performance.now();
+    (function f(t) { const p = Math.min(1, (t - t0) / 2500); el.textContent = '$' + Math.round(end * p).toLocaleString(); if (p < 1) requestAnimationFrame(f); })(t0);
+  </script>
+</body>
+</html>

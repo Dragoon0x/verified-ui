@@ -1,0 +1,104 @@
+/* Verified UI stories · shared base for every before/after page.
+   Tokens only: every color, size and duration below is a variable. */
+:root {
+  color-scheme: light;
+  --bg: #fdfdfc; --paper: #ffffff; --surface: #f1f0ef; --surface-2: #e2e1de; --border: #e9e9e7; --border-strong: #cfceca;
+  --text: #21201c; --heading: #000000; --muted: #595959; --faint: #6c6c6c;
+  --accent: #0071dd; --accent-hover: #0062c7; --on-accent: #ffffff; --accent-text: #0c6dc2; --focus: #0090ff;
+  --pass: #297b3a; --pass-tint: #e9f6e9; --fail: #ce2c31; --fail-tint: #feebec; --warn-tint: #fffab8;
+  --ink: #21201c; --on-ink: #ffffff; --scrim: rgb(17 17 16 / 0.4);
+  --shadow-1: 0 0 0 1px rgb(0 0 0 / 0.06), 0 2px 2px rgb(0 0 0 / 0.04);
+  --shadow-3: 0 0 0 1px rgb(0 0 0 / 0.08), 0 4px 8px -4px rgb(0 0 0 / 0.06), 0 16px 24px -8px rgb(0 0 0 / 0.08);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-s: 12px; --fs-m: 14px; --fs-b: 16px; --fs-l: 20px; --fs-h: 24px; --fs-xl: 32px;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-full: 999px;
+  --fast: 120ms; --base: 180ms; --slow: 240ms;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111110; --paper: #191918; --surface: #222221; --surface-2: #31312e; --border: #2a2a28; --border-strong: #494844;
+    --text: #ededed; --heading: #ffffff; --muted: #bfbfbf; --faint: #8c8c8c;
+    --accent-text: #3b9eff; --focus: #3b9eff;
+    --pass: #71d083; --pass-tint: #1b2a1e; --fail: #ff9592; --fail-tint: #3b1219; --warn-tint: #362b00;
+    --ink: #ededed; --on-ink: #111110; --scrim: rgb(0 0 0 / 0.6);
+    --shadow-1: 0 0 0 1px rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.16);
+    --shadow-3: 0 0 0 1px rgb(255 255 255 / 0.1), 0 4px 8px -4px rgb(0 0 0 / 0.32), 0 16px 24px -8px rgb(0 0 0 / 0.4);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-b)/1.5 var(--sans); }
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+h1, h2, h3 { color: var(--heading); line-height: 1.25; font-weight: 600; }
+h1 { font-size: var(--fs-h); }
+h2 { font-size: var(--fs-l); }
+h3 { font-size: var(--fs-b); }
+p, li { max-width: 60ch; }
+a { color: var(--accent-text); }
+img, svg, video { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.page { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+.stack { display: grid; gap: 16px; }
+.stack-s { display: grid; gap: 8px; }
+.stack-l { display: grid; gap: 24px; }
+/* grid children default to min-width: auto and grow to their content; this lets scroll containers inside them scroll */
+.stack > *, .stack-s > *, .stack-l > *, .grid-2 > *, .grid-3 > * { min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row-l { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.between { justify-content: space-between; }
+.grid-3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-m); }
+.tiny { font-size: var(--fs-s); }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); font-size: var(--fs-m); }
+.lede { font-size: var(--fs-b); color: var(--muted); }
+
+.card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
+.card-s { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px; }
+.divider { border: 0; border-top: 1px solid var(--border); margin: 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-md); border: 1px solid var(--border-strong); background: var(--paper); color: var(--text); font-size: var(--fs-m); font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color var(--fast) var(--out), transform var(--fast) var(--out); }
+.btn:hover { background: var(--surface); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { border-color: transparent; background: transparent; }
+.btn-ghost:hover { background: var(--surface); }
+.btn-block { width: 100%; }
+.icon-btn { width: 44px; padding: 0; }
+.icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.field { display: grid; gap: 4px; }
+.label { font-size: var(--fs-m); font-weight: 500; }
+.hint { font-size: var(--fs-m); color: var(--muted); }
+.error { font-size: var(--fs-m); color: var(--fail); }
+.input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--paper); }
+.input[aria-invalid="true"] { border-color: var(--fail); }
+.check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: var(--fs-m); }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+
+.badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--r-full); background: var(--surface); color: var(--text); font-size: var(--fs-s); font-weight: 500; }
+.badge-pass { background: var(--pass-tint); color: var(--pass); }
+.badge-fail { background: var(--fail-tint); color: var(--fail); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--paper); }
+.table { width: 100%; border-collapse: collapse; font-size: var(--fs-m); }
+.table th, .table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.table th { color: var(--muted); font-weight: 500; }
+.table td.num, .table th.num { text-align: right; }
+.table tr:last-child td { border-bottom: 0; }
+
+.story-tag { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-s); font-family: var(--mono); color: var(--muted); }
+
+/* Opt-in, the way a real codebase has to add it: pages built with the skills put class="motion-safe" on <html>. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe *, .motion-safe *::before, .motion-safe *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

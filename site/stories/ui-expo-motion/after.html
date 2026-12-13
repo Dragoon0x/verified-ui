@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expo screen, web preview</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .row-p { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 0 16px; border: 0; border-radius: var(--r-md); background: var(--surface); text-align: left; cursor: pointer; transition: transform var(--fast) var(--out), background-color var(--fast) var(--out); }
+  .row-p:active { transform: scale(0.97); background: var(--surface-2); }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 390px">
+    <h1>Payments</h1>
+    <p class="small muted">Web preview of the Expo screen. In the app: Pressable with a Reanimated scale of 0.97 on a stiff spring and a light haptic.</p>
+    <ul class="stack-s" style="list-style:none;padding:0">
+      <li><button class="row-p" type="button"><span>Acme Studio</span><span class="num">$1,240.00</span></button></li>
+      <li><button class="row-p" type="button"><span>Field &amp; Co</span><span class="num">$860.50</span></button></li>
+      <li><button class="row-p" type="button"><span>Oak Dental</span><span class="num">$12,500.00</span></button></li>
+    </ul>
+  </main>
+</body>
+</html>

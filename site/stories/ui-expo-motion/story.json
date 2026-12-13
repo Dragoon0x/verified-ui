@@ -1,0 +1,9 @@
+{
+  "request": "add press feedback to the payments list in our Expo app",
+  "changes": [
+    ["Press", "Opacity drops to 0.2 over 600 ms: the row vanishes and comes back slowly", "Scale to 0.97 and one surface step, 120 ms"],
+    ["Rows", "Divs about 36 px tall", "Pressable buttons, 56 px tall, the whole row is the target"],
+    ["Amounts", "Proportional figures", "Tabular figures"],
+    ["In the app", "TouchableOpacity defaults", "Pressable plus a Reanimated spring and a light haptic"]
+  ]
+}

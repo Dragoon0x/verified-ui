@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .cust { position: relative; display: block; padding: 24px 16px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--shadow-1); color: inherit; text-decoration: none; transition: transform 200ms var(--out); }
+  .cust::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-3); opacity: 0; transition: opacity 200ms var(--out); }
+  .cust:hover { transform: translateY(-4px); }
+  .cust:hover::after { opacity: 1; }
+</style>
+</head>
+<body>
+  <main class="page stack">
+    <h1>Customers</h1>
+    <div class="grid-3"><a class="cust" href="#c1">Acme Studio</a><a class="cust" href="#c2">Field &amp; Co</a><a class="cust" href="#c3">Oak Dental</a><a class="cust" href="#c4">Lumen Labs</a><a class="cust" href="#c5">North Pier</a><a class="cust" href="#c6">Kite &amp; Key</a></div>
+  </main>
+</body>
+</html>

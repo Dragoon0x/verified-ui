@@ -254,6 +254,12 @@ if (gaps.length) {
   gaps.forEach(g => lines.push(`- ${g}`));
   lines.push('');
 }
+// House rules are the user's own decisions (written by /ui-learn): a regenerate never drops them
+if (fs.existsSync(OUT)) {
+  const prev = fs.readFileSync(OUT, 'utf8');
+  const m = prev.match(/^## House rules[ \t]*\n[\s\S]*?(?=^## |(?![\s\S]))/m);
+  if (m && !lines.some(l => /^## House rules/.test(l))) lines.push('', m[0].trimEnd());
+}
 fs.writeFileSync(OUT, lines.join('\n'));
 console.log(lines.join('\n'));
 console.log(`\nWrote ${path.relative(process.cwd(), OUT)}`);

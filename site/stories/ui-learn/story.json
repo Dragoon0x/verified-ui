@@ -1,0 +1,9 @@
+{
+  "request": "remember: no shadows on cards, and stop using all caps on buttons",
+  "changes": [
+    ["Cards", "0 10px 30px shadow at 18% black", "1 px --border, no shadow"],
+    ["Buttons", "11 px uppercase with 0.12em tracking, 33 px tall", "14 px sentence case, 44 px"],
+    ["Memory", "Corrected again next session", "Both rules written to design.md with the reason, applied from then on"],
+    ["Scope", "Only the screen you complained about", "Every screen built after the correction"]
+  ]
+}

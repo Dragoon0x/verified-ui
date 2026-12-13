@@ -1,0 +1,10 @@
+{
+  "request": "review the invoice detail screen",
+  "changes": [
+    ["Main action", "Three filled buttons in blue, green and red compete", "One primary (Send reminder), one secondary, Delete as a quiet danger action"],
+    ["Hierarchy", "Everything 600 weight; title and amount both 22 px", "Customer as the heading, the amount at 32 px, facts at 14 px"],
+    ["Facts", "One 13 px #a3a3a3 line (2.5:1 on white)", "A two-column list: issued, due, sent to"],
+    ["Status", "Missing: you cannot tell it is overdue", "Overdue badge next to the invoice number"],
+    ["Finding format", "\"Looks a bit busy\"", "Element, problem, why it matters, fix"]
+  ]
+}

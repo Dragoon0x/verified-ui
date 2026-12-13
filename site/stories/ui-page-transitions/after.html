@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INV-1042 · Invoices</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .view { animation: in 200ms var(--out); }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } }
+  .crumbs { display: flex; gap: 8px; font-size: var(--fs-m); }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+</head>
+<body>
+  <main class="page stack-s view" style="max-width: 640px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#list">Invoices</a><span aria-hidden="true">/</span><span aria-current="page">INV-1042</span></nav>
+    <h1 tabindex="-1">INV-1042</h1>
+    <p>Acme Studio · $1,240.00</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .feed li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); animation: in 180ms var(--out) backwards; animation-delay: calc(var(--i) * 30ms); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <h1>Activity</h1>
+    <ul class="feed" style="list-style:none;padding:0">
+      <li style="--i:0"><span>Acme Studio paid INV-1042</span><span class="small muted">09:41</span></li>
+      <li style="--i:1"><span>Field &amp; Co opened INV-1041</span><span class="small muted">09:12</span></li>
+      <li style="--i:2"><span>Reminder sent for INV-1040</span><span class="small muted">08:30</span></li>
+      <li style="--i:3"><span>Oak Dental paid INV-1039</span><span class="small muted">Yesterday</span></li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster payouts</title>
+<link rel="stylesheet" href="../story.css">
+<style>.promo { padding: 24px 16px; border-radius: var(--r-md); background: var(--warn-tint); } .hero { width: 100%; height: auto; border-radius: var(--r-lg); }</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <h1>Payouts now arrive in two days</h1>
+    <img class="hero" id="hero" alt="Payout timeline on the dashboard">
+    <article class="stack">
+      <p>Card payments now settle in two business days instead of five. Bank transfers settle when the funds arrive, usually the next business day.</p>
+      <p>Every plan includes unlimited invoices, three team seats and exports to CSV and PDF. Nothing changes for existing customers.</p>
+      <p>Downgrades take effect at the end of the billing cycle, so you keep every feature you paid for until then.</p>
+      <p><a class="btn btn-primary" href="#upgrade">Update payout settings</a></p>
+    </article>
+  </main>
+  <script>
+    // the hero image URL comes from the CMS API, about 0.7 s after load
+    setTimeout(() => { document.getElementById('hero').src = 'photo.jpg'; }, 700);
+    setTimeout(() => {
+      const d = document.createElement('div');
+      d.className = 'promo';
+      d.innerHTML = '<strong>Holiday pricing</strong><br>Annual plans are 20% off until Friday.';
+      document.querySelector('main').prepend(d);
+    }, 1500);
+  </script>
+</body>
+</html>

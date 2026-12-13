@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Janky panels</title>
+<style>
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px; }
+.cell { border: 1px solid #ddd; padding: 4px; font-size: 12px; }
+#panel { overflow: hidden; background: #eef; }
+button { min-height: 44px; margin: 8px; }
+</style></head><body>
+<button id="go">Toggle panel</button>
+<div id="panel"></div>
+<div class="grid" id="grid"></div>
+<script>
+const grid = document.getElementById('grid');
+for (let i = 0; i < 1500; i++) { const d = document.createElement('div'); d.className = 'cell'; d.textContent = 'Row ' + i + ' value ' + (i * 37 % 1000); grid.appendChild(d); }
+const panel = document.getElementById('panel');
+document.getElementById('go').addEventListener('click', () => {
+  const t0 = performance.now();
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / 900);
+    panel.style.height = (p * 240) + 'px';                         // layout every frame
+    for (let i = 0; i < 10; i++) {                                  // layout thrash: write, then read, 10 times a frame
+      grid.children[i].style.paddingLeft = (4 + ((i + Math.round(t)) % 2) * 4) + 'px';
+      void grid.offsetHeight;
+    }
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+});
+</script></body></html>

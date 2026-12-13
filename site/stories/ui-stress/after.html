@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .person { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .avatar { width: 40px; height: 40px; flex: none; border-radius: var(--r-full); background: var(--surface); display: grid; place-items: center; font-size: var(--fs-m); font-weight: 600; }
+  .who { flex: 1; min-width: 0; }
+  .who p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .amt { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <h1>Members</h1>
+    <ul style="list-style:none;padding:0">
+      <li class="person"><span class="avatar" aria-hidden="true">WN</span><div class="who"><p title="Wolfeschlegelsteinhausenbergerdorff Nguyễn"><strong>Wolfeschlegelsteinhausenbergerdorff Nguyễn</strong></p><p class="small muted" title="firstname.middlename.lastname+billing@subdomain.company-name.co.uk">firstname.middlename.lastname+billing@subdomain.company-name.co.uk</p></div><span class="amt" title="$1,234,567,890.12">$1.23B</span></li>
+      <li class="person"><span class="avatar" aria-hidden="true">A</span><div class="who"><p><strong>Ana</strong></p><p class="small muted">a@b.co</p></div><span class="amt">$0.00</span></li>
+    </ul>
+  </main>
+</body>
+</html>

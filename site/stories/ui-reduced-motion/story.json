@@ -1,0 +1,10 @@
+{
+  "request": "respect reduced motion on the landing page",
+  "changes": [
+    ["Ticker", "Scrolls forever for everyone, 12 s loop", "Moves only under prefers-reduced-motion: no-preference; otherwise a still row"],
+    ["Pausing", "Impossible", "Pauses on hover and keyboard focus"],
+    ["Speed", "A full pass every 12 s", "40 s: slow enough to read"],
+    ["Floating emoji", "💸 bobbing 12 px forever", "Removed"],
+    ["Semantics", "A span of text", "A labelled list of recent payments"]
+  ]
+}

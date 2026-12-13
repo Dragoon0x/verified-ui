@@ -1,0 +1,10 @@
+{
+  "request": "make the filter panel open with a spring",
+  "changes": [
+    ["Property", "Keyframes on top: layout recalculated every frame", "transform and opacity only"],
+    ["Duration", "900 ms with a hand-made 30 px overshoot", "320 ms"],
+    ["Curve", "Three keyframes guessing at bounce", "linear() spring: peaks at 1.03, settles by 62%"],
+    ["Distance", "Drops in from 200 px above the page", "Starts 8 px up at 98% scale"],
+    ["Replay", "Reload the page", "An Open again button that restarts it"]
+  ]
+}

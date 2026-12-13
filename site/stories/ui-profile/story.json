@@ -1,0 +1,30 @@
+{
+  "request": "add a team page that matches our design system",
+  "changes": [
+    [
+      "Colors",
+      "Hex values typed in: #e5e7eb, #6b7280, #dbeafe and more",
+      "--border, --muted and --surface from design.md"
+    ],
+    [
+      "Radius",
+      "14 px cards, 6 px badges, 50% avatars",
+      "--r-md cards, --r-full badges and avatars"
+    ],
+    [
+      "Spacing",
+      "10, 14, 18 and 26 px",
+      "8, 16 and 24 px on the 4 px grid"
+    ],
+    [
+      "Avatar",
+      "38 px",
+      "40 px, a step on the grid"
+    ],
+    [
+      "Structure",
+      "Divs",
+      "A list of members; long emails truncate instead of wrapping"
+    ]
+  ]
+}

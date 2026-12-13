@@ -64,7 +64,9 @@
   const page = $('#page'), main = $('#main'), toc = $('#toc');
   let cleanups = [];
   const onCleanup = fn => cleanups.push(fn);
-  const installBox = (cmd = INSTALL) => `<div class="install"><code><span>$ </span>${esc(cmd)}</code><button class="copy" type="button" data-copy="${esc(cmd)}">Copy</button></div>`;
+  // wrap commands only between arguments; long URLs may break after / and =
+  const shell = c => esc(c).split(' ').map(t => t.length > 28 ? t.replace(/([/=])/g, '$1<wbr>') : `<span class="nw">${t}</span>`).join(' ');
+  const installBox = (cmd = INSTALL) => `<div class="install"><code><span>$ </span>${shell(cmd)}</code><button class="copy" type="button" data-copy="${esc(cmd)}">Copy</button></div>`;
   function pager(id) {
     const i = order.indexOf(id); const prev = order[i - 1], next = order[i + 1];
     return `<nav class="pager" aria-label="Previous and next">${prev ? `<a href="#${prev}"><span class="label">Previous</span><span class="t">${esc(titleOf(prev))}</span></a>` : ''}${next ? `<a class="next" href="#${next}"><span class="label">Next</span><span class="t">${esc(titleOf(next))}</span></a>` : ''}</nav><p class="pager-hint">Press [ and ] to move between pages.</p>`;
@@ -154,6 +156,13 @@
     return `<div class="skill-head"><h1 class="ph" tabindex="-1">Install</h1><p class="lede">One command adds all ${N.skills} skills. Tested with Claude Code, Cursor, Codex and Gemini CLI: the skills CLI installs one copy to .agents/skills and links each agent to it.</p></div>
       <section class="sec"><h2 class="sh">Add the skills</h2>${installBox()}</section>
       <section class="sec"><h2 class="sh">Enable verification</h2><p class="lede">Verification renders your pages in Chromium. Run this once per project.</p><div style="margin-top:16px">${installBox('npm i -D playwright axe-core && npx playwright install chromium')}</div></section>
+      <section class="sec"><h2 class="sh">Run the engines from npm</h2><p class="lede">The skills run these for you. You can also run them yourself, with no skills installed: they use the playwright in your project.</p><div class="table-wrap cmd-table" role="region" aria-label="Engine commands" tabindex="0" style="margin-top:16px"><table><thead><tr><th scope="col">Command</th><th scope="col">Does</th></tr></thead><tbody>
+        <tr><td><code>${shell('npx verified-ui verify --url http://localhost:3000 --routes /,/pricing')}</code></td><td>Renders each route at 375, 768 and 1440 px and runs the ${N.checks} checks, including a layout-shift pass on slow 4G with 4× CPU</td></tr>
+        <tr><td><code>${shell('npx verified-ui shift --url http://localhost:3000 --routes /pricing --label before')}</code></td><td>Records layout shifts on a throttled phone with video, the culprit and the cause; add <code>--compare</code> to prove a fix</td></tr>
+        <tr><td><code>${shell('npx verified-ui frames --url http://localhost:3000 --route /board --steps drag.json')}</code></td><td>Counts dropped frames during an interaction at 4× CPU and splits the cost into layout, style and script</td></tr>
+        <tr><td><code>${shell('npx verified-ui stress-data --fields name:person,amount:money --rows 1000')}</code></td><td>Writes a worst-case content fixture: long names, huge and foreign amounts, invalid dates, RTL text</td></tr>
+        <tr><td><code>${shell('npx verified-ui doctor')}</code></td><td>Checks that this project can run the engines and says what to install</td></tr>
+      </tbody></table></div></section>
       <section class="sec"><h2 class="sh">Connect Kinetiq for motion</h2><p class="lede">The motion skills install tested components from the Kinetiq registry instead of improvising springs.</p><div style="margin-top:16px">${installBox('npx shadcn@latest registry add @kinetiq=https://www.kinetiqui.com/r/{name}.json')}</div></section>
       <section class="sec"><h2 class="sh">First run</h2><ul class="list-rows">
         <li>${check}<span>Ask your agent for anything UI, or start with <code>/ui-start</code>.</span></li>
@@ -199,6 +208,44 @@
       ${pager('proof')}`;
   }
 
+  // ---------- stories: the same request, without and with the skill, measured by the same engine ----------
+  const ST = (M.stories && M.stories.stories) || {};
+  const trim = (t, n) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
+  function scoreBox(label, m, kind) {
+    if (!m) return '';
+    const ok = m.passed === m.total;
+    return `<div class="story-score-box ${kind}"><span class="label">${label}</span><strong class="num">${m.passed}/${m.total}</strong><span class="tag ${ok ? 'pass' : 'fail'}">${ok ? 'PASS' : 'FAIL'}</span>${m.cls !== undefined ? `<span class="muted story-cls">CLS ${Number(m.cls).toFixed(2)}</span>` : ''}</div>`;
+  }
+  function storySection(s) {
+    const st = ST[s.id]; if (!st || !st.measured || !st.measured.before || !st.measured.after) return '';
+    const b = st.measured.before, a = st.measured.after, base = `stories/${s.id}`;
+    const vids = b.video && a.video ? `<div class="story-videos">${[['Before', b], ['After', a]].map(([l, m]) => `<figure class="story-video"><figcaption><strong>${l}</strong> · slow 4G, 4× CPU · CLS ${Number(m.cls).toFixed(2)}${m.culprits && m.culprits[0] ? ` · ${esc(trim(m.culprits[0].culprit, 40))}` : ''}</figcaption><video src="${base}/${m.video}"${m.poster ? ` poster="${base}/${m.poster}"` : ''} width="375" height="812" controls muted playsinline preload="none"></video></figure>`).join('')}</div>
+      <div class="story-tools"><button class="btn sm" type="button" data-story-play>Play both at 0.25×</button><span class="muted story-note">Orange box: where an element was. Red box: where it landed.</span></div>` : '';
+    return `<section class="sec story" id="s-story" aria-labelledby="h-story">
+      <h2 class="sh" id="h-story">What it changed</h2>
+      <p class="lede">The same request twice: once as an agent ships it without the skill, once with it. Both pages are real, both measured by the same engine.</p>
+      <div class="story-req"><span class="story-prompt" aria-hidden="true">›</span><code class="cmd">/${s.id}</code><span>${esc(st.request)}</span></div>
+      <div class="story-scores">${scoreBox('Without the skill', b, 'before')}<span class="story-arrow" aria-hidden="true">→</span>${scoreBox('With the skill', a, 'after')}</div>
+      ${vids}
+      <div class="story-view" data-mode="both">
+        <div class="story-tools"><div class="seg" role="group" aria-label="Show which page"><button type="button" data-story-mode="both" aria-pressed="true">Both</button><button type="button" data-story-mode="before" aria-pressed="false">Before</button><button type="button" data-story-mode="after" aria-pressed="false">After</button></div><span class="muted story-note">Live pages: tab, click and resize them.</span></div>
+        <div class="story-frames">${[['before', 'Before', b], ['after', 'After', a]].map(([k, l, m]) => `<figure class="story-frame ${k}"><figcaption><strong>${l}</strong> · ${m.passed}/${m.total} checks<a href="${base}/${k}.html" target="_blank" rel="noopener">Open page</a></figcaption><iframe src="${base}/${k}.html" title="${l}: ${esc(st.request)}" loading="lazy"${m.failing.some(f => f.id === 'runtime') ? ' sandbox="allow-same-origin"' : ''}></iframe>${m.failing.some(f => f.id === 'runtime') ? '<p class="muted story-note">This page throws on load, so scripts are off here. Open page runs it.</p>' : ''}</figure>`).join('')}</div>
+      </div>
+      ${b.failing.length ? `<h3 class="story-h">What the engine caught before</h3><ul class="story-fails">${b.failing.map(f => `<li><span class="tag fail">FAIL</span><div class="story-fail"><strong>${esc(f.area)}</strong> · ${esc(f.rule)}${f.first ? `<code class="story-first">${esc(trim(f.first, 110))}</code>` : ''}</div></li>`).join('')}</ul>` : ''}
+      <h3 class="story-h">Exact changes</h3>
+      <div class="table-wrap story-changes" role="region" aria-label="Exact changes" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>${st.changes.map(c => `<tr><td>${esc(c[0])}</td><td class="muted">${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('')}</tbody></table></div>
+      <ul class="story-cards">${st.changes.map(c => `<li><strong>${esc(c[0])}</strong><dl><dt>Before</dt><dd class="muted">${esc(c[1])}</dd><dt>After</dt><dd>${esc(c[2])}</dd></dl></li>`).join('')}</ul>
+      <p class="muted story-repro">Measure it yourself: clone the repo and run <code>node site/stories/measure.mjs --only ${esc(s.id)}</code>. The skill carries this story as <a href="${GH}/blob/main/skills/${esc(s.id)}/references/example.md"><code>references/example.md</code></a>.</p>
+    </section>`;
+  }
+  function storiesPage() {
+    const rows = D.skills.filter(s => ST[s.id] && ST[s.id].measured && ST[s.id].measured.before && ST[s.id].measured.after);
+    const tot = rows.reduce((acc, s) => { const m = ST[s.id].measured; acc.b += m.before.passed; acc.a += m.after.passed; acc.t += m.after.total; return acc; }, { b: 0, a: 0, t: 0 });
+    return `<div class="skill-head"><h1 class="ph" tabindex="-1">Before and after</h1><p class="lede">${rows.length} stories, one per skill. Each is a real page an agent ships without the skill and the same page built with it, both measured by the engine. Together they go from ${tot.b} to ${tot.a} of ${tot.t} checks.</p></div>
+      <div class="sec table-wrap stories-table" role="region" aria-label="Every before and after story" tabindex="0"><table><thead><tr><th scope="col">Skill</th><th scope="col">Request</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead><tbody>${rows.map(s => { const m = ST[s.id].measured; return `<tr><td><a class="row-link" href="#${s.id}">${esc(s.t)}</a><span class="muted st-req">${esc(ST[s.id].request)}</span></td><td class="muted">${esc(ST[s.id].request)}</td><td class="num"><span class="tag ${m.before.passed === m.before.total ? 'pass' : 'fail'}">${m.before.passed}/${m.before.total}</span></td><td class="num"><span class="tag ${m.after.passed === m.after.total ? 'pass' : 'fail'}">${m.after.passed}/${m.after.total}</span></td></tr>`; }).join('')}</tbody></table></div>
+      ${pager('stories')}`;
+  }
+
   // ---------- skill page ----------
   function skillPage(s) {
     const g = group[s.g], gi = D.skills.filter(x => x.g === s.g), m = M.skills[s.id] || {};
@@ -216,17 +263,18 @@
         <div class="demo-stage" id="stage"></div>
         <div class="demo-note" id="demo-note"></div>
       </section>
+      ${storySection(s)}
       <section class="sec when" id="s-when" aria-labelledby="h-when">
-        <h2 class="sh" id="h-when">When to use it</h2>
+        <h2 class="sh" id="h-when">Reach for it when</h2>
         <p class="when-text">${esc(m.when || s.line)}</p>
         <div class="when-grid">
-          <div><span class="label">Pairs with</span><div class="chips">${s.rel.map(r => `<a class="chip" href="#${r}"><code>/${r}</code>${esc(byId[r].t)}</a>`).join('')}</div></div>
-          <div><span class="label">Part of</span>${parts.length ? `<div class="chips">${parts.map(w => `<a class="chip" href="#workflows">${esc(w.t)} · step ${w.steps.indexOf(s.id) + 1} of ${w.steps.length}</a>`).join('')}</div>` : '<span class="muted" style="font-size:var(--fs-m)">Use it on its own or through <code class="cmd">/ui-start</code>.</span>'}</div>
+          <div><span class="label">Runs well with</span><div class="chips">${s.rel.map(r => `<a class="chip" href="#${r}"><code>/${r}</code>${esc(byId[r].t)}</a>`).join('')}</div></div>
+          <div><span class="label">In workflows</span>${parts.length ? `<div class="chips">${parts.map(w => `<a class="chip" href="#workflows">${esc(w.t)} · step ${w.steps.indexOf(s.id) + 1} of ${w.steps.length}</a>`).join('')}</div>` : '<span class="muted" style="font-size:var(--fs-m)">Use it on its own or through <code class="cmd">/ui-start</code>.</span>'}</div>
         </div>
       </section>
       <section class="sec" id="s-try" aria-labelledby="h-try"><h2 class="sh" id="h-try">Try saying</h2><div class="chips">${s.req.map(r => `<button class="chip" type="button" data-copy="/${s.id} ${esc(r)}"><code>/${s.id}</code>${esc(r)}</button>`).join('')}</div></section>
       <div class="cols sec" id="s-does">
-        <section aria-labelledby="h-does"><h2 class="sh" id="h-does">What it does</h2><ul class="list-rows">${s.does.map(d => `<li>${check}<span>${esc(d)}</span></li>`).join('')}</ul></section>
+        <section aria-labelledby="h-does"><h2 class="sh" id="h-does">How it works</h2><ul class="list-rows">${s.does.map(d => `<li>${check}<span>${esc(d)}</span></li>`).join('')}</ul></section>
         <section aria-labelledby="h-pass"><h2 class="sh" id="h-pass">Must pass before done</h2><ul class="list-rows">${s.checks.map(c => `<li>${check}<span>${esc(c)}</span></li>`).join('')}<li>${check}<span>Ends in <a href="#ui-verify">/ui-verify</a> with a PASS verdict</span></li></ul></section>
       </div>
       <section class="sec" id="s-file" aria-labelledby="h-file">
@@ -234,18 +282,19 @@
         <p class="lede">Exactly what your agent reads. ${m.lines ? `${m.lines} lines` : ''}${m.files && m.files.length > 1 ? `, plus ${m.files.length - 1} supporting file${m.files.length > 2 ? 's' : ''}` : ''}.</p>
         <div class="file" style="margin-top:16px">
           <div class="file-bar"><span class="label">skills/${s.id}/SKILL.md</span><div class="demo-tools"><button class="btn sm" type="button" id="file-copy">Copy file</button><a class="btn sm" href="${GH}/blob/main/skills/${s.id}/SKILL.md">View on GitHub</a></div></div>
-          ${m.files && m.files.length > 1 ? `<div class="file-files">${m.files.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
+          ${m.files && m.files.length > 1 ? `<div class="file-files">${m.files.map(f => f === 'SKILL.md' ? `<span>${esc(f)}</span>` : `<a href="${GH}/blob/main/skills/${s.id}/${esc(f)}">${esc(f)}</a>`).join('')}</div>` : ''}
           <div class="md" id="md" aria-busy="true"><p class="muted">Loading the skill file…</p></div>
           <div class="file-foot"><button class="btn sm" type="button" id="md-toggle" aria-expanded="false" aria-controls="md">Show the whole file</button></div>
         </div>
       </section>
       ${pager(s.id)}`;
   }
-  const TOC = [['s-demo', 'Live example'], ['s-when', 'When to use it'], ['s-try', 'Try saying'], ['s-does', 'What it does'], ['s-file', 'The skill file']];
+  const TOC = [['s-demo', 'Live example'], ['s-story', 'What it changed'], ['s-when', 'Reach for it when'], ['s-try', 'Try saying'], ['s-does', 'How it works'], ['s-file', 'The skill file']];
   function buildToc() {
-    toc.innerHTML = `<p class="label" style="margin-bottom:8px">On this page</p><ul>${TOC.map(([id, t]) => `<li><a href="#" data-jump="${id}">${t}</a></li>`).join('')}</ul>`;
+    const items = TOC.filter(([id]) => document.getElementById(id));
+    toc.innerHTML = `<p class="label" style="margin-bottom:8px">On this page</p><ul>${items.map(([id, t]) => `<li><a href="#" data-jump="${id}">${t}</a></li>`).join('')}</ul>`;
     const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) $$('a', toc).forEach(a => a.classList.toggle('on', a.dataset.jump === e.target.id)); }); }, { rootMargin: '-30% 0px -60% 0px' });
-    TOC.forEach(([id]) => { const el = document.getElementById(id); el && io.observe(el); });
+    items.forEach(([id]) => { const el = document.getElementById(id); el && io.observe(el); });
     onCleanup(() => io.disconnect());
   }
 
@@ -322,13 +371,17 @@
     const s = byId[id]; const cur = s || D.pages.some(p => p.id === id) ? id : 'overview';
     cleanups.forEach(f => { try { f(); } catch {} }); cleanups = [];
     const st = $('#stage'); if (st && st.__cleanup) { try { st.__cleanup(); } catch {} }
-    page.innerHTML = s ? skillPage(s) : ({ install: installPage, workflows: workflowsPage, standard: standardPage, problems: problemsPage, proof: proofPage }[cur] || overview)();
+    page.innerHTML = s ? skillPage(s) : ({ install: installPage, workflows: workflowsPage, standard: standardPage, problems: problemsPage, proof: proofPage, stories: storiesPage }[cur] || overview)();
     main.classList.toggle('has-toc', !!s); toc.innerHTML = '';
     document.title = cur === 'overview' ? 'Verified UI · UI skills that check their own work' : `${titleOf(cur)} · Verified UI`;
     $$('.nav-link', nav).forEach(a => a.removeAttribute('aria-current'));
     const act = nav.querySelector(`[data-id="${cur}"]`); if (act) act.setAttribute('aria-current', 'page');
     if (s) {
       mountDemo(s.id); buildToc();
+      const sv = $('.story-view');
+      if (sv) sv.addEventListener('click', e => { const b = e.target.closest('[data-story-mode]'); if (!b) return; sv.dataset.mode = b.dataset.storyMode; $$('[data-story-mode]', sv).forEach(x => x.setAttribute('aria-pressed', String(x === b))); announce(`Showing ${b.textContent.toLowerCase()}`); });
+      const pb = $('[data-story-play]');
+      if (pb) pb.addEventListener('click', () => $$('.story-video video').forEach(v => { v.pause(); v.currentTime = 0; v.playbackRate = demoState.rm ? 1 : 0.25; v.play().catch(() => {}); }));
       const stage = $('#stage'); const mark = () => markTried(s.id);
       stage.addEventListener('pointerdown', mark, { once: true }); stage.addEventListener('keydown', mark, { once: true });
       $('#demo-reset').addEventListener('click', () => mountDemo(s.id));

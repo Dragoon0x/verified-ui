@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .panel { margin-top: 16px; padding: 24px; border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--shadow-3); transform-origin: top center; }
+  .panel.in { animation: open 320ms linear(0, 0.42 12%, 0.82 28%, 1.03 46%, 1.01 62%, 1); }
+  @keyframes open { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+  <main class="page" style="max-width: 640px">
+    <div class="row between"><h1>Invoices</h1><button class="btn" type="button" id="again">Open again</button></div>
+    <section class="panel in" id="panel" aria-labelledby="fh"><h2 id="fh">Filters</h2><p class="muted">Status, customer and date range.</p></section>
+  </main>
+  <script>
+    document.getElementById('again').addEventListener('click', () => { const p = document.getElementById('panel'); p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INV-1042</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .amount { font-size: var(--fs-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; font-size: var(--fs-m); }
+  .facts dt { color: var(--muted); }
+  .danger-link { color: var(--fail); }
+</style>
+</head>
+<body>
+  <main class="page stack-l" style="max-width: 640px">
+    <div class="stack-s"><p class="small muted">Invoice INV-1042 · <span class="badge badge-fail">Overdue</span></p><h1>Acme Studio</h1><p class="amount">$1,240.00</p></div>
+    <dl class="facts"><dt>Issued</dt><dd>1 March</dd><dt>Due</dt><dd>12 March</dd><dt>Sent to</dt><dd>ap@acme.studio</dd></dl>
+    <div class="row"><button class="btn btn-primary" type="button">Send reminder</button><button class="btn" type="button">Mark as paid</button><button class="btn btn-ghost danger-link" type="button">Delete</button></div>
+  </main>
+</body>
+</html>

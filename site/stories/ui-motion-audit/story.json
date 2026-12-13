@@ -1,0 +1,10 @@
+{
+  "request": "audit the motion on the dashboard",
+  "changes": [
+    ["Spinning logo", "6 s rotation forever: decoration", "Cut"],
+    ["Ringing bell", "1 s swing forever", "Cut: \"3 new payments\" says it in words"],
+    ["Blinking badge", "800 ms blink forever, unreadable half the time", "Cut: a steady button"],
+    ["Card hover", "transition: all 700ms with a 1° tilt and 5% zoom", "A 120 ms background step; the cards are links"],
+    ["Verdict per animation", "None recorded", "Each one kept or cut by the job it does and how often it is seen"]
+  ]
+}

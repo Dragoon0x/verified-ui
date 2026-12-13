@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .o { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+  .o h1 { animation: fly 800ms ease both; }
+  .gr { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+  .cd { padding: 16px; border: 1px solid #eeeeee; border-radius: 10px; animation: fly 800ms ease both; }
+  .cd:nth-child(2) { animation-delay: 250ms; } .cd:nth-child(3) { animation-delay: 500ms; } .cd:nth-child(4) { animation-delay: 750ms; } .cd:nth-child(5) { animation-delay: 1000ms; } .cd:nth-child(6) { animation-delay: 1250ms; }
+  @keyframes fly { from { opacity: 0; transform: translateY(40px) rotate(-2deg); } }
+</style>
+</head>
+<body>
+  <div class="o"><h1>Overview</h1><div class="gr"><div class="cd">Revenue<br><strong>$48,210</strong></div><div class="cd">Invoices<br><strong>1,118</strong></div><div class="cd">Overdue<br><strong>4</strong></div><div class="cd">Customers<br><strong>312</strong></div><div class="cd">Payouts<br><strong>$41,900</strong></div><div class="cd">Disputes<br><strong>0</strong></div></div></div>
+</body>
+</html>

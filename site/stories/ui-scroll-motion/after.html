@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northbill</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .hero { padding: 48px 16px; max-width: 640px; margin: 0 auto; }
+  .sec { max-width: 640px; margin: 48px auto; padding: 0 16px; display: grid; gap: 8px; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sec { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      @keyframes reveal { from { opacity: 0; transform: translateY(16px); } }
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="hero stack-s"><h1>Northbill</h1><p class="lede">Invoices with payment links, reminders and two-day payouts.</p></div>
+  <section class="sec"><h2>Payment links</h2><p>Customers pay by card or bank transfer from the invoice email.</p></section><section class="sec"><h2>Reminders</h2><p>Polite reminders at 1, 7 and 14 days late.</p></section><section class="sec"><h2>Payouts</h2><p>Money lands in your bank two business days after payment.</p></section>
+</body>
+</html>

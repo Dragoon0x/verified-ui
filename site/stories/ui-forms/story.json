@@ -1,0 +1,35 @@
+{
+  "request": "build the signup form",
+  "changes": [
+    [
+      "Field names",
+      "Placeholder only, gone once you type",
+      "Visible label above every field"
+    ],
+    [
+      "Autofill",
+      "None",
+      "autocomplete name, email, new-password"
+    ],
+    [
+      "Password rule",
+      "Not shown",
+      "\"At least 12 characters.\" under the field, linked with aria-describedby"
+    ],
+    [
+      "Terms row",
+      "12 px #aaaaaa text (2.3:1) and a 13 × 13 px checkbox",
+      "14 px body text (16:1), the whole 44 px row toggles the checkbox"
+    ],
+    [
+      "Submit",
+      "Violet gradient, \"Sign up\", transition: all 300ms",
+      "Solid accent, \"Create account\", transitions on background and transform only"
+    ],
+    [
+      "Heading",
+      "Unlock your potential 🚀",
+      "Create your account, with the trial terms under it"
+    ]
+  ]
+}

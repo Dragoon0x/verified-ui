@@ -1,0 +1,9 @@
+{
+  "request": "build the app navigation",
+  "changes": [
+    ["Labels", "Icons only, links with no accessible name", "Icon plus word on every link"],
+    ["Current page", "A white icon among #6b7280 on #1f2937 (3.0:1) icons", "aria-current=\"page\", a filled row and 600 weight"],
+    ["Targets", "36 × 36 px", "44 px tall rows"],
+    ["Phone layout", "A fixed 56 px rail that takes width from the content", "A scrollable top bar under 768 px, a 220 px sidebar above"]
+  ]
+}

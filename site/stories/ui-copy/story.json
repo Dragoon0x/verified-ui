@@ -1,0 +1,30 @@
+{
+  "request": "write the hero for the landing page",
+  "changes": [
+    [
+      "Headline",
+      "Supercharge your billing with our all-in-one platform",
+      "Send an invoice in a minute. Get paid in two days."
+    ],
+    [
+      "Subline",
+      "cutting-edge, robust, seamlessly, unlock the power, effortless",
+      "What it does, in order: invoice, payment link, reminders, payout in two business days"
+    ],
+    [
+      "Button",
+      "Get started",
+      "Send your first invoice"
+    ],
+    [
+      "Fine print",
+      "Lorem ipsum dolor sit amet",
+      "Free for your first 10 invoices. No card needed."
+    ],
+    [
+      "Layout",
+      "Centered, the subline runs three centered lines",
+      "Left-aligned: one edge for the eye to return to"
+    ]
+  ]
+}

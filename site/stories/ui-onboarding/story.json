@@ -1,0 +1,10 @@
+{
+  "request": "build onboarding for new accounts",
+  "changes": [
+    ["Format", "Five-slide welcome tour in a modal", "A checklist of the three steps that lead to the first paid invoice"],
+    ["Progress", "Five 8 px dots", "A labelled progress bar and \"1 of 3 done\""],
+    ["Copy", "Welcome aboard! We're so excited…", "Send your first invoice. Three steps, about four minutes."],
+    ["Exit", "12 px #aaaaaa \"Skip tour\" link (2.3:1 on white)", "44 px \"Finish later\" button"],
+    ["Next action", "Next, five times", "One primary action on the current step: Connect bank"]
+  ]
+}

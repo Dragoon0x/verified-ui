@@ -169,7 +169,10 @@ h2.sh + * { margin-top: 16px; }
 .btn[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 
 .install { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 4px 4px 4px 16px; background: var(--code-bg); border: 1px solid transparent; border-radius: var(--r-md); max-width: 520px; width: 100%; }
-.install code { flex: 1 1 0; width: 0; overflow-wrap: anywhere; }
+.install code { flex: 1 1 0; width: 0; overflow-wrap: break-word; }
+.nw { white-space: nowrap; }
+.install code span.nw { color: inherit; }
+.cmd-table code { overflow-wrap: break-word; }
 .install code span { color: var(--muted); }
 .copy { min-height: 48px; min-width: 88px; padding-inline: 16px; font-size: var(--fs-m); font-weight: 500; color: var(--text-2); background: var(--paper); box-shadow: var(--shadow-1); border-radius: var(--r-sm); transition: background-color var(--fast) var(--out), transform var(--fast) var(--out); }
 .copy:hover { color: var(--text); background: var(--surface); }
@@ -308,7 +311,9 @@ tr:last-child td { border-bottom: 0; }
 /* skill file viewer */
 .file { background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
 .file-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 4px 8px 4px 16px; border-bottom: 1px solid var(--border); }
-.file-files { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: var(--fs-s); color: var(--muted); }
+.file-files { display: flex; flex-wrap: wrap; gap: 0 16px; padding: 4px 16px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: var(--fs-s); color: var(--muted); }
+.file-files span, .file-files a { display: inline-flex; align-items: center; min-height: 44px; }
+.file-files a { color: var(--accent-text); }
 .md { position: relative; padding: 24px; max-height: 420px; overflow: hidden; }
 .md.open { max-height: none; }
 .md:not(.open)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: linear-gradient(transparent, var(--paper)); pointer-events: none; }
@@ -354,4 +359,52 @@ tr:last-child td { border-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* What it changed: the same request without and with the skill */
+.story-req { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; padding: 12px 16px; border-radius: var(--r-md); background: var(--code-bg); font-family: var(--mono); font-size: var(--fs-m); }
+.story-prompt { color: var(--faint); }
+.story-scores { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 16px; }
+.story-score-box { flex: 1 1 0; min-width: 220px; max-width: 360px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--paper); }
+.story-score-box strong { font-size: var(--fs-l); }
+.story-score-box .label { flex-basis: 100%; }
+.story-arrow { align-self: center; color: var(--faint); }
+.story-cls { font-size: var(--fs-m); }
+.story-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.story-note { font-size: var(--fs-m); }
+.story-frames { display: grid; gap: 16px; margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.story-view[data-mode="before"] .story-frame.after, .story-view[data-mode="after"] .story-frame.before { display: none; }
+.story-view[data-mode="before"] .story-frames, .story-view[data-mode="after"] .story-frames { grid-template-columns: 1fr; }
+.story-frame { margin: 0; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--paper); overflow: hidden; }
+.story-frame figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: var(--fs-m); }
+.story-frame figcaption a { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
+.story-frame > .story-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--border); }
+.story-frame iframe { display: block; width: 100%; height: 520px; border: 0; background: var(--bg); }
+.story-videos { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.story-video { margin: 0; display: grid; gap: 8px; }
+.story-video figcaption { font-size: var(--fs-m); }
+.story-video video { width: 100%; height: auto; max-height: 480px; object-fit: contain; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--scrim-solid); }
+.story-h { margin-top: 24px; font-size: var(--fs-b); }
+.story-fails { display: grid; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
+.story-fails li { display: flex; align-items: flex-start; gap: 12px; font-size: var(--fs-m); }
+.story-first { display: block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--muted); font-family: var(--mono); font-size: var(--fs-s); overflow-wrap: anywhere; }
+.story-fail { min-width: 0; max-width: 64ch; }
+.row-link { display: inline-flex; align-items: flex-start; min-width: 48px; min-height: 44px; }
+.st-req { display: none; }
+.story-changes { margin-top: 12px; }
+.story-repro { margin-top: 12px; font-size: var(--fs-m); }
+
+.story-cards { display: none; }
+@media (max-width: 640px) {
+  .story-changes { display: none; }
+  .story-cards { display: grid; gap: 12px; margin-top: 12px; padding: 0; list-style: none; }
+  .story-cards li { display: grid; gap: 8px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--paper); font-size: var(--fs-m); }
+  .story-cards dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+  .story-cards dt { font-family: var(--mono); font-size: var(--fs-s); color: var(--faint); padding-top: 2px; }
+  .story-cards dd { margin: 0; }
+  .story-arrow { display: none; }
+  .story-score-box { flex: 1 1 100%; max-width: none; }
+  .stories-table th:nth-child(2), .stories-table td:nth-child(2) { display: none; }
+  .stories-table .st-req { display: block; margin-top: -8px; font-size: var(--fs-m); }
+  .stories-table table { min-width: 0; }
 }

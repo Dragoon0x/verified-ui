@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .kpis > div { animation: in 180ms var(--out) backwards; animation-delay: calc(60ms + var(--i) * 40ms); }
+  .kpis strong { display: block; margin-top: 4px; font-size: var(--fs-l); font-variant-numeric: tabular-nums; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+</style>
+</head>
+<body>
+  <main class="page stack">
+    <h1>Overview</h1>
+    <div class="kpis">
+      <div class="card-s" style="--i:0"><span class="small muted">Revenue</span><strong>$48,210</strong></div>
+      <div class="card-s" style="--i:1"><span class="small muted">Invoices</span><strong>1,118</strong></div>
+      <div class="card-s" style="--i:2"><span class="small muted">Overdue</span><strong>4</strong></div>
+      <div class="card-s" style="--i:3"><span class="small muted">Customers</span><strong>312</strong></div>
+      <div class="card-s" style="--i:4"><span class="small muted">Payouts</span><strong>$41,900</strong></div>
+      <div class="card-s" style="--i:5"><span class="small muted">Disputes</span><strong>0</strong></div>
+    </div>
+  </main>
+</body>
+</html>

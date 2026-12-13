@@ -1,0 +1,30 @@
+{
+  "request": "add search to invoices",
+  "changes": [
+    [
+      "Field",
+      "Placeholder \"Search... 🔍\", no label",
+      "Label \"Search invoices and customers\" inside a role=\"search\" form"
+    ],
+    [
+      "Result count",
+      "None",
+      "\"3 results for acme\" announced in a status region"
+    ],
+    [
+      "Matches",
+      "Not shown",
+      "The matched text marked in every result"
+    ],
+    [
+      "Result type",
+      "12 px #a1a1aa (2.6:1 on white)",
+      "A badge: Customer or Invoice"
+    ],
+    [
+      "Results",
+      "Plain text rows",
+      "Links that fill 56 px rows, with the invoice number and amount"
+    ]
+  ]
+}

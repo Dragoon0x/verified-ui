@@ -1,0 +1,9 @@
+{
+  "request": "design the empty projects page",
+  "changes": [
+    ["Message", "\"No data\" in 14 px #b0b0b0 (2.2:1 on white)", "A heading that says what projects are for, and one sentence on why"],
+    ["Image", "A 72 px 📭 emoji", "One 32 px outline icon in --muted"],
+    ["Next step", "None", "\"Create a project\" and \"Import from a spreadsheet\""],
+    ["Shape", "Centered in an 80 px padded void", "A dashed panel aligned with the page content"]
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<link rel="stylesheet" href="../story.css">
+</head>
+<body>
+  <main class="page stack">
+    <div class="row between"><h1>Invoices</h1><a class="btn btn-primary" href="#new">New invoice</a></div>
+    <div class="table-wrap" role="region" aria-label="Invoices" tabindex="0">
+      <table class="table">
+        <caption class="sr-only">Invoices, newest first</caption>
+        <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Issued</th><th scope="col" class="num">Amount</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>INV-1042</td><td>Acme Studio</td><td>1 Mar 2024</td><td class="num">$1,240.00</td><td><span class="badge badge-pass">Paid</span></td></tr>
+          <tr><td>INV-1041</td><td>Field &amp; Co</td><td>27 Feb 2024</td><td class="num">$860.50</td><td><span class="badge badge-fail">Overdue</span></td></tr>
+          <tr><td>INV-1040</td><td>Oak Dental Group</td><td>20 Feb 2024</td><td class="num">$12,500.00</td><td><span class="badge">Sent</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">3 of 128 invoices</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .plan { display: grid; gap: 16px; align-content: start; }
+  .plan.rec { border: 2px solid var(--accent); }
+  .price { display: flex; align-items: baseline; gap: 4px; }
+  .price strong { font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
+  .plan ul { display: grid; gap: 8px; padding-left: 20px; }
+</style>
+</head>
+<body>
+  <main class="page stack-l">
+    <div class="stack-s"><h1>Pay for the invoices you send</h1><p class="lede">Every plan has payment links, reminders and two-day payouts. Change or cancel any time.</p></div>
+    <div class="grid-3">
+      <section class="card plan" aria-labelledby="p1"><div class="stack-s"><h2 id="p1">Starter</h2><p class="small muted">For freelancers sending a few invoices a month.</p></div><p class="price"><strong>$9</strong><span class="muted">per month</span></p><ul class="small"><li>30 invoices a month</li><li>Card and bank payments</li><li>Email support</li></ul><a class="btn btn-block" href="#starter">Start with Starter</a></section>
+      <section class="card plan rec" aria-labelledby="p2"><div class="stack-s"><div class="row"><h2 id="p2">Growth</h2><span class="badge">Most chosen</span></div><p class="small muted">For small teams billing every week.</p></div><p class="price"><strong>$29</strong><span class="muted">per month</span></p><ul class="small"><li>Unlimited invoices</li><li>Automatic reminders</li><li>3 team seats</li></ul><a class="btn btn-primary btn-block" href="#growth">Start with Growth</a></section>
+      <section class="card plan" aria-labelledby="p3"><div class="stack-s"><h2 id="p3">Scale</h2><p class="small muted">For finance teams with approvals.</p></div><p class="price"><strong>$99</strong><span class="muted">per month</span></p><ul class="small"><li>Everything in Growth</li><li>Approval rules</li><li>10 team seats</li></ul><a class="btn btn-block" href="#scale">Talk to sales</a></section>
+    </div>
+  </main>
+</body>
+</html>

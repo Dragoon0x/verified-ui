@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #111110; --paper: #191918; --surface: #222221; --border: #2a2a28; --border-strong: #494844;
+    --text: #ededed; --heading: #ffffff; --muted: #bfbfbf; --accent-text: #3b9eff; --focus: #3b9eff; --pass: #71d083;
+  }
+  .kpi strong { display: block; font-size: var(--fs-h); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <h1>Dashboard</h1>
+    <section class="card-s kpi stack-s"><span class="small muted">Revenue this month</span><strong>$48,210</strong><span class="small" style="color: var(--pass)">Up 12% from February</span></section>
+    <section class="card-s kpi stack-s"><span class="small muted">Overdue invoices</span><strong>4</strong><p><a class="btn" href="#overdue">Send reminders</a></p></section>
+  </main>
+</body>
+</html>

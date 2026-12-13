@@ -1,0 +1,10 @@
+{
+  "request": "lay out the account overview",
+  "changes": [
+    ["Width", "width: 720px, so a 320 px phone scrolls sideways", "max-width: 720px with a fluid page"],
+    ["Tiles", "Flex row that squeezes three tiles at any width", "Grid with minmax(min(100%, 240px), 1fr): three across, then one per row"],
+    ["Spacing", "6, 14, 15, 18, 20, 22, 26 and 30 px", "4, 8, 16 and 24 px"],
+    ["Labels", "Same size and color as the value", "14 px muted label over a 24 px tabular figure"],
+    ["Plan", "One run-on line with a bold fragment", "Its own card: a heading and one sentence"]
+  ]
+}

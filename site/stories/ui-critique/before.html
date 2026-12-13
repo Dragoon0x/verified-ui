@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .i { max-width: 640px; margin: 0 auto; padding: 24px 16px; font-weight: 600; }
+  .i h1 { font-size: 22px; }
+  .i .amt { font-size: 22px; font-weight: 700; }
+  .i .meta { color: #a3a3a3; font-size: 13px; }
+  .acts { display: flex; gap: 8px; margin-top: 16px; }
+  .acts button { padding: 10px 14px; border: 0; border-radius: 8px; color: #ffffff; }
+  .b1 { background: #2563eb; } .b2 { background: #16a34a; } .b3 { background: #dc2626; }
+</style>
+</head>
+<body>
+  <div class="i">
+    <h1>Invoice INV-1042</h1>
+    <div class="amt">$1,240.00</div>
+    <div class="meta">Acme Studio · issued 1 March · due 12 March · sent to ap@acme.studio</div>
+    <div class="acts"><button class="b1" type="button">Send reminder</button><button class="b2" type="button">Mark as paid</button><button class="b3" type="button">Delete</button></div>
+  </div>
+</body>
+</html>

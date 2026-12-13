@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Northbill</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .pw { position: relative; }
+  .pw .input { padding-right: 88px; }
+  .pw .btn { position: absolute; top: 0; right: 0; }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 400px">
+    <h1>Sign in to Northbill</h1>
+    <form class="stack" action="#">
+      <div class="field"><label class="label" for="email">Email</label><input class="input" id="email" type="email" autocomplete="username" inputmode="email" required></div>
+      <div class="field">
+        <div class="row between"><label class="label" for="pw">Password</label><a class="btn btn-ghost" href="#reset">Reset password</a></div>
+        <div class="pw"><input class="input" id="pw" type="password" autocomplete="current-password" required><button class="btn btn-ghost" type="button" aria-controls="pw" aria-pressed="false">Show</button></div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+    </form>
+    <p class="small muted">New to Northbill? <a href="#signup">Create an account</a></p>
+  </main>
+</body>
+</html>

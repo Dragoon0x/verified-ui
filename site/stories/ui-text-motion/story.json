@@ -1,0 +1,9 @@
+{
+  "request": "animate the hero headline",
+  "changes": [
+    ["Headline", "Gradient text sliding forever (3 s loop)", "Solid text that rises 8 px and fades in once, 240 ms"],
+    ["Subline", "Typed out over 3 s with steps(26) on width, blinking caret forever", "Follows the headline 60 ms later, same 240 ms rise"],
+    ["Reading", "The sentence is incomplete for 3 s", "Readable at once"],
+    ["Reduced motion", "All three animations still run", "Durations drop to 1 ms"]
+  ]
+}

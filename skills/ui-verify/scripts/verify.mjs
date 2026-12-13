@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Verified UI · verify engine v1.1
+// Verified UI · verify engine v1.2
 // Renders routes in a real browser, screenshots them at 375 / 768 / 1440 px,
 // runs the Verified UI standard (17 measured checks), and writes a scorecard
 // with the fixes ranked by impact.
@@ -14,6 +14,8 @@
 //   --routes <list|auto>  Comma-separated routes, or "auto" to discover file-based routes (default /)
 //   --src <dir>           Source directory for the static scan (default .)
 //   --no-src              Skip the source scan
+//   --src-ignore <paths>  Comma-separated paths under --src to leave out of the scan (deliberate bad examples,
+//                         generated data). fixtures, __fixtures__, __snapshots__ and __mocks__ folders are always skipped
 //   --design <path>       design.md path (default ./design.md)
 //   --out <dir>           Output directory (default .verified-ui)
 //   --pass <n>            Fix-loop pass number, used in the report (default 1)
@@ -21,12 +23,14 @@
 //   --html-attr <k=v>     Attribute set on <html> before load, e.g. class=dark or data-theme=dark
 //   --wait <ms>           Extra settle time after load (default 400)
 //   --max-tabs <n>        Tab presses for the focus check per route (default 25)
+//   --throttle <profile>  Extra layout-shift pass at 375 px: slow-4g, slow-3g, fast-4g or off (default slow-4g)
+//   --cpu <n>             CPU slowdown for that pass (default 4)
 // Exit codes: 0 all automated checks pass, 1 at least one fails, 2 setup problem.
 
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import http from 'node:http';
 
 // ---------- args ----------
 const argv = process.argv.slice(2);
@@ -47,10 +51,14 @@ const OUT = path.resolve(args.out || '.verified-ui');
 const PASS = Number(args.pass || 1);
 const WAIT = Number(args.wait || 400);
 const SKIP_SRC = Boolean(args['no-src']);
+const SRC_IGNORE = typeof args['src-ignore'] === 'string' ? args['src-ignore'].split(',').map(x => x.trim()).filter(Boolean).map(x => path.resolve(SRC, x)) : [];
 const SCHEME = args['color-scheme'] === 'dark' ? 'dark' : 'light';
 const HTML_ATTR = typeof args['html-attr'] === 'string' && args['html-attr'].includes('=') ? args['html-attr'].split('=') : null;
 const MAX_TABS = Number(args['max-tabs'] || 25);
 const WIDTHS = [375, 768, 1440];
+const NETWORKS = { 'fast-4g': { latency: 40, down: 9000, up: 1500 }, 'slow-4g': { latency: 150, down: 1600, up: 750 }, 'slow-3g': { latency: 400, down: 400, up: 400 } };
+const THROTTLE = args.throttle === 'off' || args.throttle === 'none' ? null : (NETWORKS[args.throttle] ? String(args.throttle) : 'slow-4g');
+const CPU = Math.max(1, Number(args.cpu || 4));
 
 // ---------- route discovery ----------
 function discoverRoutes(root) {
@@ -123,6 +131,9 @@ const FILLER = [
 // ---------- in-page collector ----------
 function collect(opts) {
   const out = { tap: [], type: { families: {}, mono: {}, sizes: {} }, lh: [], ll: [], spacing: [], motion: [], tells: [], warns: [] };
+  const keyframes = {};
+  const walkRules = (rules) => { for (const r of rules) { if (r.type === 7) keyframes[r.name] = r; else if (r.cssRules) walkRules(r.cssRules); } };
+  for (const ss of document.styleSheets) { try { walkRules(ss.cssRules); } catch {} }
   const vw = window.innerWidth;
   const visible = el => {
     if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
@@ -215,6 +226,22 @@ function collect(opts) {
       });
     }
 
+    // CSS animations declared on the element, read from the stylesheet so one-shot entrance
+    // animations that already finished are still checked (getAnimations no longer lists them)
+    if (s.animationName && s.animationName !== 'none') {
+      const names = s.animationName.split(',').map(x => x.trim());
+      const durs = s.animationDuration.split(',').map(x => parseFloat(x) * (x.includes('ms') ? 1 : 1000));
+      const iters = s.animationIterationCount.split(',').map(x => x.trim());
+      names.forEach((n, i) => {
+        const rule = keyframes[n]; if (!rule) return;
+        const d = durs[i % durs.length], loop = iters[i % iters.length] === 'infinite';
+        const props = new Set(); for (const f of rule.cssRules) for (let k = 0; k < f.style.length; k++) props.add(f.style[k].replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
+        const bad = [...props].filter(x => opts.layoutProps.includes(x));
+        if (bad.length) out.motion.push({ sel: sel(el), issue: 'layout property animated', value: `${n}: ${bad.join(', ')}` });
+        if (!loop && d > 0 && (d < opts.durationMs[0] || d > opts.durationMs[1])) out.motion.push({ sel: sel(el), issue: 'animation duration out of range', value: `${n} ${Math.round(d)}ms` });
+      });
+    }
+
     const bg = s.backgroundImage || '';
     if (bg.includes('gradient')) {
       const hsl = [...bg.matchAll(/rgba?\(([^)]+)\)/g)].map(m => m[1].split(/[ ,/]+/).filter(Boolean).map(Number)).map(([r, g, b]) => {
@@ -283,7 +310,8 @@ function focusProbe() {
 }
 
 // ---------- static source scan ----------
-const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'build', 'out', 'coverage', '.verified-ui', '.agents', '.claude', '.turbo', '.vercel', '.svelte-kit', '.cache', 'public']);
+const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'build', 'out', 'coverage', '.verified-ui', '.agents', '.claude', '.turbo', '.vercel', '.svelte-kit', '.cache', 'public', 'fixtures', '__fixtures__', '__snapshots__', '__mocks__']);
+const ignored = p => SRC_IGNORE.some(x => p === x || p.startsWith(x + path.sep));
 const EXTS = new Set(['.tsx', '.jsx', '.ts', '.js', '.mjs', '.css', '.scss', '.vue', '.svelte', '.astro', '.html']);
 function walk(dir, acc = []) {
   let entries = [];
@@ -291,6 +319,7 @@ function walk(dir, acc = []) {
   for (const e of entries) {
     if (e.name.startsWith('.') || SKIP_DIRS.has(e.name)) continue;
     const p = path.join(dir, e.name);
+    if (ignored(p)) continue;
     if (e.isDirectory()) walk(p, acc);
     else if (EXTS.has(path.extname(e.name)) && acc.length < 3000) acc.push(p);
   }
@@ -339,7 +368,7 @@ const HINT = {
   contrast: 'Move text to a darker or lighter token; text-muted must still reach 4.5:1.',
   overflow: 'Remove fixed widths, add minmax(0, 1fr) and min-width: 0, wrap long strings, put tables in a scroll container.',
   tap: 'Raise padding to reach 44 px or extend the hit area with a pseudo-element.',
-  cls: 'Reserve space: width and height on media, matching skeleton heights, size-adjusted font fallbacks.',
+  cls: 'Fix the named culprit: width and height on media, a reserved slot for late content, skeletons at the final height, a size-adjusted font fallback. Run /ui-layout-shift for a throttled recording with video and a before/after proof.',
   'ai-tells': 'See blocklist.md: replace each tell with the listed alternative.',
   motion: 'Animate transform and opacity only, name exact properties, use design.md durations.',
   'reduced-motion': 'Wrap motion in prefers-reduced-motion: no-preference and stop loops under reduce.',
@@ -366,10 +395,62 @@ async function launch() {
     catch { console.error('Could not start a browser. Run: npx playwright install chromium'); throw e; }
   }
 }
-const routeUrl = r => FILE ? pathToFileURL(FILE).href : new URL(r, BASE).href;
+// --file is served over local http (not file://) so network throttling and fetch behave as in production
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+let fileServer = null, FILE_URL = null;
+if (FILE) {
+  if (!fs.existsSync(FILE)) { console.error(`No such file: ${FILE}`); process.exit(2); }
+  const root = path.dirname(FILE);
+  fileServer = http.createServer((req, res) => {
+    const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const p = path.normalize(path.join(root, u === '/' ? path.basename(FILE) : u));
+    if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
+    fs.createReadStream(p).pipe(res);
+  });
+  await new Promise(r => fileServer.listen(0, '127.0.0.1', r));
+  FILE_URL = `http://127.0.0.1:${fileServer.address().port}/`;
+}
+const routeUrl = r => FILE ? FILE_URL : new URL(r, BASE).href;
 const routes = FILE ? ['/'] : ROUTES;
 const slug = r => (r === '/' ? 'home' : r.replace(/^\/|\/$/g, '').replace(/^#/, '').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'home');
-const CLS_INIT = `window.__vuiCLS = 0; try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__vuiCLS += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch {}`;
+// Layout shifts with their sources and the likely cause (see ui-layout-shift for the full engine).
+const CLS_INIT = `(() => {
+  const L = window.__vuiCLS = { shifts: [], inserts: [], fonts: [] };
+  const sel = (el) => { if (!el || el.nodeType !== 1) return el && el.parentElement ? sel(el.parentElement) : '(text)'; if (el.id) return '#' + el.id; const parts = []; for (let e = el, d = 0; e && e.nodeType === 1 && e !== document.documentElement && d < 3; e = e.parentElement, d++) { let p = e.tagName.toLowerCase(); const c = typeof e.className === 'string' ? e.className.trim().split(/\\s+/).filter(x => x && !x.includes(':')).slice(0, 2) : []; if (c.length) p += '.' + c.join('.'); parts.unshift(p); if (e.id) { parts[0] = '#' + e.id; break; } } return parts.join(' > ') || el.tagName.toLowerCase(); };
+  const reserved = (m) => { const cs = getComputedStyle(m); return (m.hasAttribute('width') && m.hasAttribute('height')) || (cs.aspectRatio && cs.aspectRatio !== 'auto') || cs.position === 'absolute' || cs.position === 'fixed'; };
+  let dcl = false; document.addEventListener('DOMContentLoaded', () => { dcl = true; });
+  try { new PerformanceObserver((list) => { for (const e of list.getEntries()) {
+    const src = (e.sources || []).map(s => ({ sel: s.node ? sel(s.node) : '(removed node)', y: s.previousRect ? Math.round(s.previousRect.y) : 1e9, dh: s.previousRect && s.currentRect ? Math.round(s.currentRect.height - s.previousRect.height) : 0 }));
+    const top = Math.min(...src.map(s => s.y));
+    const unsized = [...document.querySelectorAll('img, video, iframe, embed, object')].filter(m => { const r = m.getBoundingClientRect(); return r.height > 0 && r.top <= top + 2 && !reserved(m); }).map(sel);
+    L.shifts.push({ t: e.startTime, value: e.value, input: e.hadRecentInput, src, unsized });
+  } }).observe({ type: 'layout-shift', buffered: true }); } catch {}
+  new MutationObserver((ms) => { if (!dcl) return; const t = performance.now(); for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !/^(SCRIPT|STYLE|LINK|META)$/.test(n.tagName) && n.isConnected) { const r = n.getBoundingClientRect(); if (r.height > 0) L.inserts.push({ t, sel: sel(n), y: Math.round(r.y) }); } }).observe(document, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => L.fonts.push(performance.now()));
+})();`;
+// CLS as the web-vitals metric (largest session window: gaps under 1 s, at most 5 s, input excluded),
+// with each shift attributed to its most likely cause.
+function shiftSummary(L) {
+  if (!L) return { value: 0, culprits: [] };
+  const shifts = L.shifts.filter(s => !s.input).sort((a, b) => a.t - b.t);
+  let best = 0, cur = 0, start = 0, last = -Infinity;
+  for (const s of shifts) { if (s.t - last > 1000 || s.t - start > 5000) { cur = 0; start = s.t; } cur += s.value; last = s.t; best = Math.max(best, cur); }
+  const why = (s) => {
+    if (s.unsized.length) return `unsized media ${s.unsized[0]}`;
+    const top = Math.min(...s.src.map(x => x.y));
+    const ins = L.inserts.filter(i => i.t <= s.t + 4 && i.t >= s.t - 160 && i.y <= top + 2).pop();
+    if (ins) return `inserted above ${ins.sel}`;
+    if (L.fonts.some(f => f <= s.t + 4 && f >= s.t - 160)) return 'web font swap';
+    const grown = s.src.find(x => Math.abs(x.dh) > 1);
+    if (grown) return `resized ${grown.sel}`;
+    return `moved ${s.src[0] ? s.src[0].sel : '(unknown)'}`;
+  };
+  const acc = {};
+  for (const s of shifts) { const k = why(s); acc[k] = (acc[k] || 0) + s.value; }
+  const culprits = Object.entries(acc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${Math.round(v * 1000) / 1000})`);
+  return { value: Math.round(best * 1000) / 1000, culprits };
+}
 const ATTR_INIT = HTML_ATTR ? `(() => { const [k, v] = ${JSON.stringify(HTML_ATTR)}; const apply = () => { const h = document.documentElement; if (k === 'class') h.classList.add(...v.split(' ')); else h.setAttribute(k, v); }; apply(); document.addEventListener('DOMContentLoaded', apply); })();` : '';
 const ctxOpts = (extra) => ({ colorScheme: SCHEME, deviceScaleFactor: 1, ...extra });
 
@@ -409,7 +490,7 @@ try {
       raw.screenshots.push(path.relative(process.cwd(), shot));
 
       if (w === 375 || w === 1440) {
-        raw.cls.push({ route: r, width: w, value: Math.round((await page.evaluate(() => window.__vuiCLS || 0)) * 1000) / 1000 });
+        raw.cls.push({ route: r, width: w, ...shiftSummary(await page.evaluate(() => window.__vuiCLS || null)) });
         await page.addScriptTag({ content: AXE });
         const axe = await page.evaluate(async () => {
           const res = await window.axe.run(document, { resultTypes: ['violations'] });
@@ -446,6 +527,26 @@ try {
           if (f.onscreen && !f.visible) raw.focus.push({ route: r, el: f.id });
         }
       }
+      await ctx.close();
+    }
+
+    if (THROTTLE) {
+      // slow network and CPU at phone width: late images, fonts and data shift the page here first
+      const ctx = await browser.newContext(ctxOpts({ viewport: { width: 375, height: 812 } }));
+      const page = await ctx.newPage(); await prep(page);
+      try {
+        const cdp = await ctx.newCDPSession(page); const n = NETWORKS[THROTTLE];
+        await cdp.send('Network.enable');
+        await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: n.latency, downloadThroughput: (n.down * 1000) / 8, uploadThroughput: (n.up * 1000) / 8 });
+        await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+        if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+        await page.goto(url, { waitUntil: 'load', timeout: 120000 });
+        try { await page.waitForLoadState('networkidle', { timeout: 20000 }); } catch {}
+        await page.evaluate(async () => { try { await document.fonts.ready; } catch {} });
+        await page.waitForTimeout(Math.max(WAIT, 800));
+        await scrollThrough(page);
+        raw.cls.push({ route: r, width: 375, network: THROTTLE, ...shiftSummary(await page.evaluate(() => window.__vuiCLS || null)) });
+      } catch (e) { raw.warns.push({ route: r, width: 375, warn: `throttled layout-shift pass did not finish: ${e.message.split('\n')[0]}`, sel: '(page)' }); }
       await ctx.close();
     }
 
@@ -488,6 +589,7 @@ try {
   }
 } finally {
   await browser.close();
+  if (fileServer) fileServer.close();
 }
 
 const SRC_SKIPPED = SKIP_SRC || (FILE && !args.src);
@@ -506,7 +608,7 @@ const checks = [
   { id: 'accessibility', area: 'Accessibility', rule: '0 serious or critical axe violations', pass: nonContrast.length === 0, findings: top(uniq(nonContrast, v => v.id + v.targets[0]).map(v => `${v.id} (${v.impact}): ${v.help} → ${v.targets.join(', ')}`)) },
   { id: 'focus-visible', area: 'Keyboard', rule: 'Every keyboard focus stop shows a visible indicator', pass: raw.focus.length === 0, findings: top(uniq(raw.focus, f => f.el).map(f => `${f.route}: ${f.el}`)) },
   { id: 'contrast', area: 'Contrast', rule: 'Body text ≥ 4.5:1, large text ≥ 3:1', pass: raw.axe.every(v => v.id !== 'color-contrast'), findings: top(uniq(raw.axe.filter(v => v.id === 'color-contrast'), v => v.targets[0]).flatMap(v => v.targets)) },
-  { id: 'cls', area: 'Layout', rule: `Cumulative layout shift < ${STD.clsMax}`, pass: raw.cls.every(c => c.value < STD.clsMax), findings: raw.cls.filter(c => c.value >= STD.clsMax).map(c => `${c.route} @${c.width}px: ${c.value}`) },
+  { id: 'cls', area: 'Layout', rule: `Cumulative layout shift < ${STD.clsMax}${THROTTLE ? `, also on ${THROTTLE} with ${CPU}× CPU` : ''}`, pass: raw.cls.every(c => c.value < STD.clsMax), findings: raw.cls.filter(c => c.value >= STD.clsMax).map(c => `${c.route} @${c.width}px${c.network ? ` ${c.network}` : ''}: ${c.value}${c.culprits.length ? ' · ' + c.culprits.join(', ') : ''}`) },
   { id: 'overflow', area: 'Layout', rule: 'No horizontal overflow at 320 px', pass: raw.overflow.length === 0, findings: raw.overflow.flatMap(o => [`${o.route}: page is ${o.scrollWidth}px wide at 320px`, ...o.offenders]) },
   { id: 'tap', area: 'Touch', rule: `Tap targets ≥ ${STD.tapMin}×${STD.tapMin} px at 375 px`, pass: raw.tap.length === 0, findings: top(uniq(raw.tap, t => t.sel).map(t => `${t.route}: ${t.sel} is ${t.w}×${t.h}`)) },
   { id: 'type-families', area: 'Type', rule: `≤ ${STD.maxFamilies} text families, ≤ ${STD.maxMonoFamilies} code family`, pass: families.length <= STD.maxFamilies && monos.length <= STD.maxMonoFamilies, findings: (families.length > STD.maxFamilies || monos.length > STD.maxMonoFamilies) ? [`text: ${families.join(', ')}`, `code: ${monos.join(', ') || 'none'}`] : [] },
@@ -526,8 +628,8 @@ const scored = checks.filter(c => !c.skipped);
 const automatedPass = scored.every(c => c.pass);
 const failing = scored.filter(c => !c.pass).sort((a, b) => PRIORITY.indexOf(a.id) - PRIORITY.indexOf(b.id));
 const report = {
-  tool: 'verified-ui', version: '1.1.0', pass: PASS, createdAt: new Date().toISOString(),
-  target: FILE ? path.relative(process.cwd(), FILE) : BASE, routes, widths: WIDTHS, colorScheme: SCHEME, htmlAttr: HTML_ATTR ? HTML_ATTR.join('=') : null,
+  tool: 'verified-ui', version: '1.2.0', pass: PASS, createdAt: new Date().toISOString(),
+  target: FILE ? path.relative(process.cwd(), FILE) : BASE, routes, widths: WIDTHS, colorScheme: SCHEME, throttle: THROTTLE ? { network: THROTTLE, cpu: CPU } : null, htmlAttr: HTML_ATTR ? HTML_ATTR.join('=') : null,
   discovery: DISCOVERY,
   designProfile: TOKENS ? path.relative(process.cwd(), DESIGN) : null,
   automated: { pass: automatedPass, passed: scored.filter(c => c.pass).length, total: scored.length, skipped: checks.length - scored.length },

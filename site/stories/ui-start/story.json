@@ -1,0 +1,30 @@
+{
+  "request": "build the billing settings page",
+  "changes": [
+    [
+      "Order of work",
+      "Straight to code",
+      "/ui-profile reads the project, /ui-settings builds the page, /ui-verify checks it"
+    ],
+    [
+      "Type",
+      "Three families: Georgia, system-ui and Courier New",
+      "One family from design.md"
+    ],
+    [
+      "Color",
+      "Hex values typed into the stylesheet",
+      "Tokens only"
+    ],
+    [
+      "Spacing",
+      "6, 9, 11, 13, 18 and 22 px",
+      "4, 8, 16 and 24 px from the 4 px grid"
+    ],
+    [
+      "Save",
+      "Violet gradient pill, \"Save changes ✨\"",
+      "One primary button that names the action, plus Cancel"
+    ]
+  ]
+}

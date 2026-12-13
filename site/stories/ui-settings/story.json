@@ -1,0 +1,10 @@
+{
+  "request": "build notification settings",
+  "changes": [
+    ["Toggles", "18 × 18 px checkboxes with no label tied to them", "44 × 28 px switches with role=\"switch\", each labelled by its row"],
+    ["Rows", "One-word names", "Name plus what it sends and when: \"The day after the due date, once per invoice.\""],
+    ["Groups", "One flat list", "Invoices, then Summaries and news, each with a heading"],
+    ["Saving", "A floating black Save pill over the content", "Saves on change, confirmed in a status line"],
+    ["Context", "None", "Where the emails go: ap@northbill.app"]
+  ]
+}

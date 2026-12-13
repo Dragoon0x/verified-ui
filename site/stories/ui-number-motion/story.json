@@ -1,0 +1,9 @@
+{
+  "request": "animate the balance when money comes in",
+  "changes": [
+    ["What moves", "Counts up from $0 to $48,210 over 2.5 s on every load", "Only the change animates: $46,970 to $48,210 in one 240 ms tick"],
+    ["Digits", "Proportional at 44 px, 800 weight: the number and its neighbors shift each frame", "Tabular figures in a 7ch box: digits change in place"],
+    ["Transition", "transition: all 1s", "A 240 ms opacity and 4 px rise"],
+    ["Screen readers", "Hear nothing, or every intermediate value", "aria-live=\"polite\" announces the final amount once"]
+  ]
+}

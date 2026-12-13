@@ -13,6 +13,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VERIFY = path.join(ROOT, 'skills/ui-verify/scripts/verify.mjs');
 const JUDGE = path.join(ROOT, 'skills/ui-verify/scripts/judge.mjs');
 const PROFILE = path.join(ROOT, 'skills/ui-profile/scripts/profile.mjs');
+const SHIFT = path.join(ROOT, 'skills/ui-layout-shift/scripts/shift.mjs');
+const SFX = path.join(ROOT, 'tests/fixtures/shift');
+const FRAMES = path.join(ROOT, 'skills/ui-motion-perf/scripts/frames.mjs');
+const FFX = path.join(ROOT, 'tests/fixtures/frames');
+const STRESS = path.join(ROOT, 'skills/ui-stress/scripts/stress-data.mjs');
+const HAS_FFMPEG = spawnSync('ffmpeg', ['-version']).status === 0;
 const BASE = fs.readFileSync(path.join(ROOT, 'tests/fixtures/base.html'), 'utf8');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'vui-tests-'));
 const QUICK = process.argv.includes('--quick');
@@ -37,6 +43,7 @@ const CASES = [
   ['off-scale padding', { html: '<div style="padding:13px">Thirteen</div>' }, ['spacing']],
   ['transition all', { html: '<div style="transition: all 200ms">Moves</div>' }, ['motion']],
   ['layout property animated', { css: '.grow { transition: width 200ms ease-out; }', html: '<div class="grow" style="width:120px">Grows</div>' }, ['motion']],
+  ['entrance animation on top, finished before measuring', { css: '.drop { position: relative; animation: drop 900ms ease-out; } @keyframes drop { from { top: -40px; } to { top: 0; } }', html: '<div class="drop">Drops in</div>' }, ['motion']],
   ['loop ignores reduced motion', { css: '.pulse { animation: pulse 1.2s ease-in-out infinite; } @keyframes pulse { 50% { opacity: 0.5; } }', html: '<div class="pulse">Live</div>' }, ['reduced-motion']],
   ['filler headline', { html: '<h2>Unlock the power of seamless billing</h2>' }, ['ai-tells']],
   ['emoji as icon', { html: '<h2>🚀 Launch</h2>' }, ['ai-tells']],
@@ -71,6 +78,20 @@ if (!QUICK) {
     catch (e) { record('engine', name, false, e.message); }
   }
 
+  // source scan: deliberate bad examples can be left out, fixture folders are skipped by default
+  {
+    const dir = path.join(TMP, 'src-ignore');
+    for (const [f, c] of [['app.css', '.card { color: var(--text); }'], ['fixtures/bad.css', '.x { color: #ff0000; }'], ['examples/bad.html', '<p style="color: #ff0000">x</p>']]) {
+      fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), c);
+    }
+    const scan = (extra, label) => { const out = path.join(TMP, `out-ignore-${label}`); run([VERIFY, '--file', clean, '--src', dir, ...extra, '--out', out, '--wait', '150']); return failingIds(out).j.checks.find(c => c.id === 'raw-color'); };
+    try {
+      const a = scan([], 'none'), b = scan(['--src-ignore', 'examples'], 'examples');
+      const ok = !a.pass && a.findings.every(f => f.startsWith('examples/')) && b.pass;
+      record('engine', 'source: --src-ignore leaves out bad examples; fixtures folders skipped', ok, ok ? '' : `without: ${a.findings.join(' | ')} · with: ${b.findings.join(' | ')}`);
+    } catch (e) { record('engine', 'source: --src-ignore leaves out bad examples; fixtures folders skipped', false, e.message); }
+  }
+
   // dark scheme: a page that only themes via prefers-color-scheme must be measured in dark
   {
     const file = path.join(TMP, 'dark.html');
@@ -81,6 +102,17 @@ if (!QUICK) {
     catch (e) { record('engine', 'dark scheme measured', false, e.message); }
   }
 
+  // layout shift that only appears on a slow network: verify's throttled pass must catch it and name the img
+  for (const [name, file, expectFail] of [['unsized image caught only by the slow-network pass, img named', 'unsized.html', true], ['same image with width and height passes', 'sized.html', false]]) {
+    const out = path.join(TMP, `out-cls-${file}`);
+    run([VERIFY, '--file', path.join(ROOT, 'tests/fixtures/shift', file), '--no-src', '--out', out, '--wait', '150']);
+    try {
+      const { ids, j } = failingIds(out); const c = j.checks.find(x => x.id === 'cls');
+      const ok = expectFail ? (JSON.stringify(ids) === '["cls"]' && c.findings.length === 1 && /slow-4g/.test(c.findings[0]) && /unsized media .*img/.test(c.findings[0])) : ids.length === 0;
+      record('engine', name, ok, `got [${ids}] ${c ? c.findings.join(' | ') : ''}`);
+    } catch (e) { record('engine', name, false, e.message); }
+  }
+
   // route discovery
   {
     const app = path.join(TMP, 'routes');
@@ -89,6 +121,71 @@ if (!QUICK) {
     const ok = /Discovered 3 route\(s\): \/, \/about, \/pricing/.test(r.stdout) && /\/blog\/\[slug\]/.test(r.stdout);
     record('engine', 'route discovery: groups flattened, dynamic and api skipped', ok, r.stdout.split('\n').slice(0, 2).join(' '));
   }
+}
+
+// ---------- 1b. layout-shift engine: throttled, attributed, recorded ----------
+if (!QUICK) {
+  const SOUT = path.join(TMP, 'shift');
+  const shiftRun = (file, label, extra = []) => {
+    const r = run([SHIFT, '--file', path.join(SFX, file), '--widths', '375', '--network', 'slow-4g', '--cpu', '4', '--label', label, '--out', SOUT, ...extra]);
+    let j = null; try { j = JSON.parse(fs.readFileSync(path.join(SOUT, label, 'shift.json'), 'utf8')); } catch {}
+    return { r, j, x: j && j.results[0] };
+  };
+  const top = x => (x && x.culprits[0]) || {};
+  {
+    const { r, x } = shiftRun('unsized.html', 'unsized');
+    const ok = r.status === 1 && x && x.cls >= 0.1 && top(x).cause === 'media-unsized' && /img/.test(top(x).culprit);
+    record('shift', 'unsized image on slow 4G: over budget, blamed on the img', ok, `exit ${r.status} cls ${x && x.cls} top ${JSON.stringify(top(x))}`);
+    const vid = x && x.video && fs.existsSync(path.join(SOUT, 'unsized', x.video)) && fs.statSync(path.join(SOUT, 'unsized', x.video)).size > 5000;
+    record('shift', HAS_FFMPEG ? 'annotated video recorded for the shift' : 'raw frames kept when ffmpeg is missing', HAS_FFMPEG ? Boolean(vid) : Boolean(x && x.frames > 0), `video ${x && x.video} frames ${x && x.frames}`);
+  }
+  {
+    const { r, j, x } = shiftRun('sized.html', 'sized', ['--compare', path.join(SOUT, 'unsized')]);
+    const ok = r.status === 0 && x && x.cls < 0.01;
+    record('shift', 'width and height on the img: CLS under 0.01', ok, `exit ${r.status} cls ${x && x.cls}`);
+    const c = j && j.compare && j.compare.rows[0];
+    const cmp = c && c.before >= 0.1 && c.after < 0.01 && c.fixed.length === 1 && /media-unsized/.test(c.fixed[0]) && j.compare.improved && fs.existsSync(path.join(SOUT, 'sized', 'compare.html'));
+    record('shift', 'compare: before and after report names the fixed cause', Boolean(cmp), JSON.stringify(c));
+  }
+  {
+    const { r, x } = shiftRun('banner.html', 'banner');
+    const ok = r.status === 1 && top(x).cause === 'inserted-above' && /promo/.test(top(x).culprit);
+    record('shift', 'late banner: blamed on the inserted element', ok, `exit ${r.status} cls ${x && x.cls} top ${JSON.stringify(top(x))}`);
+  }
+  {
+    const { r, x } = shiftRun('banner-reserved.html', 'reserved');
+    record('shift', 'reserved slot: same banner, no shift', r.status === 0 && x && x.cls < 0.01, `exit ${r.status} cls ${x && x.cls}`);
+  }
+  {
+    const { r, x } = shiftRun('loadmore.html', 'loadmore', ['--steps', path.join(SFX, 'loadmore.steps.json')]);
+    const ok = r.status === 1 && x && x.steps.some(m => m.step === 'click #more') && top(x).cause === 'inserted-above' && /row/.test(top(x).culprit);
+    record('shift', 'scripted click: late rows after input are caught', ok, `exit ${r.status} cls ${x && x.cls} top ${JSON.stringify(top(x))}`);
+  }
+}
+
+// ---------- 1c. frame recorder: separates janky from smooth motion ----------
+if (!QUICK) {
+  const FOUT = path.join(TMP, 'frames');
+  const fr = (file, label, extra = []) => {
+    const r = run([FRAMES, '--file', path.join(FFX, file), '--steps', path.join(FFX, 'steps.json'), '--label', label, '--out', FOUT, ...extra]);
+    let j = null; try { j = JSON.parse(fs.readFileSync(path.join(FOUT, `${label}.json`), 'utf8')); } catch {}
+    return { r, j };
+  };
+  const a = fr('janky.html', 'janky');
+  record('frames', 'height animated with forced reflow: long frames caught, exit 1', a.r.status === 1 && a.j && a.j.longFrames > 2, `exit ${a.r.status} long ${a.j && a.j.longFrames} worst ${a.j && a.j.worst}`);
+  const b = fr('smooth.html', 'smooth', ['--compare', path.join(FOUT, 'janky.json')]);
+  record('frames', 'same panel with transform: within budget, compare printed', b.r.status === 0 && b.j && b.j.longFrames <= 2 && /compare: long frames \d+ → \d+/.test(b.r.stdout), `exit ${b.r.status} long ${b.j && b.j.longFrames}`);
+}
+
+// ---------- 1d. stress data generator ----------
+{
+  const r = run([STRESS, '--fields', 'name:person,amount:money,due:date,tags:tags', '--rows', '40']);
+  let rows = null; try { rows = JSON.parse(r.stdout); } catch {}
+  const ok = r.status === 0 && rows && rows.length === 40 && rows[0].name === 'Wolfeschlegelsteinhausenbergerdorff'
+    && rows.some(x => x.amount && x.amount.currency === 'JPY') && rows.some(x => x.due === '2024-02-30') && rows.some(x => x._case === 'ordinary');
+  record('stress', 'generator: worst cases first, then ordinary rows', Boolean(ok), `exit ${r.status} rows ${rows && rows.length}`);
+  const bad = run([STRESS, '--fields', 'x:nope']);
+  record('stress', 'generator: unknown field kind exits 2', bad.status === 2, `exit ${bad.status}`);
 }
 
 // ---------- 2. judge ----------
@@ -122,6 +219,9 @@ if (!QUICK) {
   record('profile', 'preset writes valid, parseable tokens', ok, `exit ${r.status}`);
   r = run([PROFILE, '--root', empty]);
   record('profile', 'existing design.md is protected without --force (exit 4)', r.status === 4, `exit ${r.status}`);
+  fs.appendFileSync(path.join(empty, 'design.md'), '\n## House rules\n\n- 2026-12-13: Cards have no shadows; use a 1 px border.\n');
+  r = run([PROFILE, '--root', empty, '--preset', 'precise-saas', '--force']);
+  { const md = fs.readFileSync(path.join(empty, 'design.md'), 'utf8'); record('profile', '--force regenerates tokens and keeps House rules', r.status === 0 && /## House rules\n\n- 2026-12-13: Cards have no shadows/.test(md) && (md.match(/## House rules/g) || []).length === 1, `exit ${r.status}`); }
   const proj = path.join(TMP, 'p-proj'); fs.mkdirSync(path.join(proj, 'app'), { recursive: true }); fs.mkdirSync(path.join(proj, 'components/ui'), { recursive: true });
   fs.writeFileSync(path.join(proj, 'package.json'), JSON.stringify({ dependencies: { next: '15.0.0', tailwindcss: '4.0.0', motion: '12.0.0', 'lucide-react': '0.4' } }));
   fs.writeFileSync(path.join(proj, 'components.json'), JSON.stringify({ registries: { '@kinetiq': 'https://www.kinetiqui.com/r/{name}.json' } }));

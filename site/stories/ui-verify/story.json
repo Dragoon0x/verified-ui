@@ -1,0 +1,35 @@
+{
+  "request": "build the pricing page, then check it",
+  "changes": [
+    [
+      "Loop",
+      "The agent called it done after writing the code",
+      "Rendered at 375, 768 and 1440 px, measured, fixed and measured again until all 17 checks passed"
+    ],
+    [
+      "Hero",
+      "Violet gradient band, gradient headline: \"Unlock the power of seamless billing\"",
+      "Plain hero: \"Pay for the invoices you send, nothing else\", with what every plan includes"
+    ],
+    [
+      "Plans",
+      "🚀 ⚡ 🏢 emoji, three identical cards, 12 px buttons",
+      "Recommended plan marked \"Most chosen\", tabular prices, 44 px buttons"
+    ],
+    [
+      "Per month",
+      "13 px #b5b5b5 on white (2.1:1)",
+      "Readable muted text beside the price"
+    ],
+    [
+      "Motion",
+      "transition: all .6s on cards, a pulse that grows width and height forever",
+      "Short transform and color transitions, nothing loops"
+    ],
+    [
+      "Small print",
+      "Lorem ipsum, \"Contact john doe at example.com\"",
+      "Real terms"
+    ]
+  ]
+}

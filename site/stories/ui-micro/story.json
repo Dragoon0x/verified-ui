@@ -1,0 +1,9 @@
+{
+  "request": "add hover and press feedback to the buttons",
+  "changes": [
+    ["Hover", "scale(1.1) and wider padding over 500 ms: the button grows and pushes its neighbor", "Background shifts one step over 120 ms; size never changes"],
+    ["Press", "No feedback", "scale(0.98) while pressed, 120 ms"],
+    ["Secondary hover", "letter-spacing: 1px, so the label reflows", "Same background step as the primary"],
+    ["Transition list", "all", "background-color and transform only"]
+  ]
+}

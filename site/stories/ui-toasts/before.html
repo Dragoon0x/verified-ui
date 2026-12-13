@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .p { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .msg { padding: 14px; margin-bottom: 14px; border-radius: 8px; background: #dcfce7; color: #16a34a; }
+</style>
+</head>
+<body>
+  <div class="p" id="p"><h1>INV-1042</h1><p>Acme Studio · $1,240.00 · due 12 March</p><p>Payment link sent to ap@acme.studio.</p><p><button type="button">Send reminder</button></p></div>
+  <script>setTimeout(() => { const m = document.createElement('div'); m.className = 'msg'; m.textContent = '✅ Saved successfully!'; document.getElementById('p').prepend(m); }, 900);</script>
+</body>
+</html>

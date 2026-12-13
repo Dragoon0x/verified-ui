@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .d { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .bell { display: inline-block; animation: ring 1s ease-in-out infinite; }
+  @keyframes ring { 25% { transform: rotate(15deg); } 75% { transform: rotate(-15deg); } }
+  .new { padding: 2px 8px; border-radius: 999px; background: #fee2e2; color: #b91c1c; animation: blink 800ms step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .card-m { margin-top: 12px; padding: 16px; border: 1px solid #eeeeee; border-radius: 10px; transition: all 700ms; }
+  .card-m:hover { transform: rotate(1deg) scale(1.05); }
+  .logo { display: inline-block; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="d"><h1><span class="logo">◎</span> Dashboard <span class="bell">🔔</span> <span class="new">3 new</span></h1><div class="card-m">Revenue $48,210</div><div class="card-m">Overdue 4</div></div>
+</body>
+</html>

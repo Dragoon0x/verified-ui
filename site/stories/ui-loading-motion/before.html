@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .l { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .spin { width: 28px; height: 28px; margin: 16px auto; border: 3px solid #e5e5e5; border-top-color: #6366f1; border-radius: 50%; animation: spin 800ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sk { height: 18px; margin: 10px 0; border-radius: 4px; background: linear-gradient(90deg, #eeeeee, #f8f8f8, #eeeeee); background-size: 200%; animation: sh 1.4s infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+  .row { padding: 14px 0; border-bottom: 1px solid #eeeeee; }
+</style>
+</head>
+<body>
+  <div class="l"><h1>Invoices</h1><div id="list"><div class="spin"></div><div class="sk"></div><div class="sk"></div></div><p>Showing invoices from the last 30 days.</p></div>
+  <script>setTimeout(() => { document.getElementById('list').innerHTML = ['INV-1042 · Acme Studio', 'INV-1041 · Field & Co', 'INV-1040 · Oak Dental', 'INV-1039 · Lumen Labs', 'INV-1038 · North Pier'].map(t => '<div class="row">' + t + '</div>').join(''); }, 1200);</script>
+</body>
+</html>

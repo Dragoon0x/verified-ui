@@ -1,0 +1,10 @@
+{
+  "request": "add icons to the invoice toolbar",
+  "changes": [
+    ["Icons", "Three emoji and one hand-drawn SVG, four visual styles", "One outline set: 20 px, 1.75 stroke, round caps"],
+    ["Names", "None: a screen reader hears \"button\" four times", "aria-label on each icon-only button; Back keeps its visible label"],
+    ["Size", "32 × 32 px buttons", "44 × 44 px buttons"],
+    ["Back", "An emoji arrow", "A link with a chevron and the word Invoices"],
+    ["Grouping", "Destructive Delete next to Share", "Back on the left; actions on the right with Delete last"]
+  ]
+}

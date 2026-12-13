@@ -5,42 +5,97 @@ description: Design app and site navigation including top bars, sidebars, tab ba
 
 # ui-navigation
 
-Navigation answers three questions on every screen: where am I, where can I go, how do I get back.
+Navigation answers three questions on every screen: where am I, where can I go, and how do I get back. Generated navigation fails with ten top-level links, an active state shown only by color, a hamburger menu that traps nobody's focus and closes on nothing, and labels nobody uses ("Hub", "Insights Center").
+
+## Gather first
+
+1. Read `design.md`. Missing → run /ui-profile.
+2. **Inventory every destination:** route, label, who can see it, how often it is used. Usage data beats opinion; if none exists, ask which 3 to 5 areas people use daily.
+3. **Depth:** flat sections, nested areas, or records inside records (folders, projects, invoices).
+4. The router (Next.js App Router, React Router, Vue Router, SvelteKit) and how it exposes the current path.
 
 ## 1. Pick the pattern
 
-| Product | Desktop | Mobile |
+| Product | Desktop | Phone |
 |---|---|---|
-| Marketing site, under 6 sections | Top bar with links and one CTA | Top bar with menu button opening a sheet |
+| Marketing site, under 6 sections | Top bar with links and one CTA | Top bar with a menu button opening a sheet |
 | App with 3 to 5 top sections | Top bar or sidebar | Bottom tab bar |
-| App with 6+ sections or nested areas | Sidebar with groups | Bottom tab bar for top 4 + "More", or a sheet menu |
-| Docs, settings, reference | Sidebar with groups plus on-page table of contents | Collapsible sheet with search |
-| Deep hierarchy (folders, records) | Breadcrumbs above the title | Back button with parent name |
+| App with 6+ sections or nested areas | Sidebar with groups | Tab bar for the top 4 plus More, or a sheet menu |
+| Docs, settings, reference | Sidebar with groups plus an on-page contents list | A sheet with search |
+| Deep hierarchy (folders, records) | Breadcrumbs above the title | A back button naming the parent |
 
-## 2. Spec
+## 2. Specs
 
-**Top bar:** 56 to 64 px tall, logo left, 3 to 6 links, one primary action right. Sticky only for long pages, with background and border appearing after scroll.
+| Element | Spec |
+|---|---|
+| Top bar | 56 to 64 px tall; logo left; 3 to 6 links; one primary action right. Sticky only on long pages, with its border appearing after scroll |
+| Sidebar | 240 to 280 px; groups with small labels, 3 to 8 items each; items 32 to 36 px tall (44 on touch). Collapsible to a 56 to 64 px icon rail with tooltips. Workspace switcher and account at the top or bottom |
+| Active item | Background surface-2, full-strength text, plus a 2 px indicator or weight change: never color alone |
+| Bottom tab bar | 3 to 5 tabs, icon and label always, 56 px plus `env(safe-area-inset-bottom)`. Active: filled icon and accent label. Tapping the active tab scrolls to top |
+| Breadcrumbs | Only for 3+ levels. The last item is the current page as text, not a link. Collapse the middle on phones |
+| Menu sheet | Near full height, links 48 px tall, current page marked, closes on navigation, Escape and backdrop (/ui-sheets) |
 
-**Sidebar:** 240 to 280 px. Groups with small labels, 3 to 8 items each. Item height 32 to 36 px (44 on touch). Active item: background `surface-2`, text full strength, a 2 px accent bar or indicator. Collapsible to 56 to 64 px icon rail with tooltips. Workspace switcher and account at the top or bottom, not in the middle.
+## 3. Semantics
 
-**Bottom tab bar:** 3 to 5 tabs, icon plus label always (no icon-only), 56 px plus safe area. Active tab: filled icon and accent label. Tapping the active tab scrolls to top.
+```html
+<a class="skip-link" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <ul>
+    <li><a href="/invoices" aria-current="page">Invoices</a></li>
+    <li><a href="/customers">Customers</a></li>
+  </ul>
+</nav>
+<nav aria-label="Breadcrumb">
+  <ol><li><a href="/projects">Projects</a></li><li><a href="/projects/atlas">Atlas</a></li><li aria-current="page">Settings</li></ol>
+</nav>
+```
 
-**Breadcrumbs:** Only for 3+ levels. Last item is the current page, not a link. Truncate the middle on mobile.
+- Each `nav` gets a distinct `aria-label` when there is more than one.
+- The current page uses `aria-current="page"`, including nested routes (the parent section shows as active too).
+- The mobile menu button has `aria-expanded` and `aria-controls`; the open sheet moves focus inside and returns it to the button on close.
 
-**Mobile menu sheet:** Full height or near, links at 48 px height, current page marked, closes on navigation, Escape and backdrop (/ui-sheets).
+```ts
+const isActive = (href: string, path: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+```
 
-## 3. Rules
+## 4. Rules
 
-1. Current location is always marked (`aria-current="page"` plus a visual state that is not color alone).
-2. Labels are nouns users use, 1 to 2 words. No clever names.
-3. Navigation never moves between pages: same order, same positions.
-4. Every page is reachable within 3 clicks or one search (/ui-command-menu for apps with many destinations).
-5. Active indicator moves with a shared layout animation (snappy spring); the nav itself does not animate on route change.
-6. Keyboard: Tab reaches all items, arrows within menus, skip link before the nav.
-7. Deep links: every nav state has a URL.
+1. The current location is always marked, visually and with `aria-current`.
+2. Labels are nouns people use, one or two words, matching the page titles.
+3. Navigation never moves between pages: the same order and positions everywhere.
+4. Every page is reachable in 3 clicks or one search (/ui-command-menu for apps with many destinations).
+5. The active indicator may slide with a shared layout animation (/ui-shared-layout); the nav itself does not animate on route change.
+6. Keyboard: a skip link first, Tab reaches every item, arrow keys inside menus.
+7. Every nav state has a URL; filters and tabs that change content are in the URL too.
 
-## Done when
+## 5. Information architecture checks
 
-1. Pattern chosen per breakpoint and implemented.
-2. Current location marked on every route, including nested ones.
-3. /ui-verify PASS at all widths with the mobile menu forced open and closed.
+- 7 top-level items at most; group the rest.
+- No item appears in two places with different labels.
+- Rarely used admin pages live under Settings, not in the main nav.
+- Empty or permission-hidden sections disappear rather than leading to a dead end.
+
+## Traps
+
+| Trap | Why it fails | Do instead |
+|---|---|---|
+| 10 links in a top bar | Wraps or overflows at 1024 px; nothing stands out | Group, move to a sidebar |
+| Active state by color only | Fails color blindness and contrast | Background plus indicator plus `aria-current` |
+| Icon-only tab bar | People guess | Icon plus label |
+| Hamburger menu on desktop | Hides navigation that fits | Visible links |
+| Menu that does not close on navigation | The new page is hidden behind it | Close on route change |
+| Breadcrumb where every item is a link | The current page link goes nowhere | Last item as text |
+
+## Must pass before done
+
+1. The pattern is chosen per breakpoint and implemented.
+2. The current location is marked on every route, including nested ones.
+3. /ui-verify passes at all widths with the mobile menu forced open and closed.
+
+## Hand off
+
+- /ui-sheets for the mobile menu, /ui-command-menu for fast jumps.
+- /ui-shared-layout for the sliding active indicator.
+- /ui-page-transitions for movement between pages.
+
+Worked example with the measured before and after, the changes and the code diff: `references/example.md`.

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .s { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .r { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+  .r span { font-size: 15px; }
+  .r input { width: 18px; height: 18px; }
+  .fab { position: fixed; right: 20px; bottom: 20px; padding: 10px 18px; border: 0; border-radius: 999px; background: #111111; color: #ffffff; }
+</style>
+</head>
+<body>
+  <div class="s">
+    <h1>Notifications</h1>
+    <div class="r"><span>Invoice paid</span><input type="checkbox" checked></div>
+    <div class="r"><span>Invoice overdue</span><input type="checkbox" checked></div>
+    <div class="r"><span>Weekly summary</span><input type="checkbox"></div>
+    <div class="r"><span>Product news</span><input type="checkbox"></div>
+  </div>
+  <button class="fab" type="button">Save</button>
+</body>
+</html>

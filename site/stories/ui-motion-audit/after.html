@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" class="motion-safe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="../story.css">
+<style>
+  .tile { transition: background-color var(--fast) var(--out); }
+  .tile:hover { background: var(--surface); }
+  .tile strong { display: block; font-size: var(--fs-l); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <main class="page stack" style="max-width: 640px">
+    <div class="row between"><h1>Dashboard</h1><a class="btn" href="#activity">3 new payments</a></div>
+    <div class="grid-2"><a class="card-s tile" href="#revenue" style="color:inherit;text-decoration:none"><span class="small muted">Revenue</span><strong>$48,210</strong></a><a class="card-s tile" href="#overdue" style="color:inherit;text-decoration:none"><span class="small muted">Overdue</span><strong>4</strong></a></div>
+  </main>
+</body>
+</html>
