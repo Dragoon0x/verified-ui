@@ -1,6 +1,6 @@
 {
   "name": "verified-ui",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "47 UI skills for coding agents that check their own work: 17 measured checks, a throttled layout-shift recorder with video, a frame recorder and a visual judge.",
   "license": "MIT",
   "author": {

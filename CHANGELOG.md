@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Maker credit: Verified UI is built by Deep | Dragoon ([@0xDragoonLab](https://x.com/0xDragoonLab)). The package now lists an author, the README has a Maker section, and every page of the docs site ends with a "Made by" footer and a Follow link.
+- The release workflow skips `npm publish` when the tagged version is already on npm, so a release can be tagged after publishing by hand.
+
 ## 1.2.0
 
 ### Depth
