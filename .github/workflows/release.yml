@@ -27,7 +27,17 @@ jobs:
         run: node tests/lint-skills.mjs
       - name: Engine tests
         run: node tests/run.mjs
+      - name: Check npm for this version
+        id: npm
+        run: |
+          if npm view "verified-ui@$(node -p "require('./package.json').version")" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "Already on npm, skipping publish."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Publish
+        if: steps.npm.outputs.published == 'false'
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
